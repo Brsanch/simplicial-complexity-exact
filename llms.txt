@@ -1,6 +1,6 @@
 # simplicial-complexity-exact
 
-> Computer-verified, not formally verified. Not peer reviewed.
+> Preprint. Computer-verified, not formally verified.
 >
 > Exact chain-length-free contiguity-domain decision procedures, explicit counterexamples to bounded-length lazy obstruction learning, a DRAT/LRAT-verified lower bound SC_strict(T^2_7) >= 4 on the 7-vertex Csaszar torus, and an inclusion-minimal 9-vertex, 14-edge homotopic-yet-rigid 1-skeleton subcomplex of RP^2_6 x RP^2_6. Author: Bryan Sanchez (Independent Researcher). Version 1.0.0, 2026-12-01. DOI: 10.5281/zenodo.24735368 (concept DOI 10.5281/zenodo.24735367). Code: https://github.com/Brsanch/simplicial-complexity-exact
 

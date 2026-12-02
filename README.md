@@ -1,6 +1,6 @@
 # Exact Contiguity-Domain Decisions and a Certified Lower Bound for Strict Simplicial Complexity
 
-> Computer-verified, not formally verified. Not peer reviewed.
+> Preprint. Computer-verified, not formally verified.
 >
 > Archived release (including full `.drat` / `.lrat` proof files): [10.5281/zenodo.24735368](https://doi.org/10.5281/zenodo.24735368) (concept DOI `10.5281/zenodo.24735367`)
 >
