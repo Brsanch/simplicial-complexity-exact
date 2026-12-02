@@ -1,0 +1,18 @@
+== torus k=4 facets=1176 graphs=686 learned=0 t=Mon Nov 30 13:48:54 2026
+it 0 outer SAT 1.0s total 1s
+  class 0: SAT-core of 5 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 0: 302 facets not chained; no exact core
+  class 1: SAT-core of 6 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 1: 288 facets not chained; no exact core
+  class 2: SAT-core of 6 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 2: 284 facets not chained; no exact core
+  class 3: 302 facets not chained; learned RIGID core 5 (sat)
+it 1 outer SAT 0.9s total 34s
+  class 0: SAT-core of 5 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 0: 263 facets not chained; no exact core
+  class 1: SAT-core of 6 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 1: 320 facets not chained; no exact core
+  class 2: 313 facets not chained; learned RIGID core 4 (sat)
+  class 3: SAT-core of 5 facets has no chain <= 14 but ccbfs says UNKNOWN
+  class 3: 280 facets not chained; no exact core
+it 2 outer INFEASIBLE 30.8s total 97s

@@ -1,0 +1,23 @@
+[
+ {
+  "facets": [
+   41,
+   158,
+   227,
+   247,
+   362
+  ],
+  "verdict": "RIGID",
+  "how": "sat"
+ },
+ {
+  "facets": [
+   40,
+   85,
+   175,
+   362
+  ],
+  "verdict": "RIGID",
+  "how": "sat"
+ }
+]

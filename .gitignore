@@ -1,0 +1,8 @@
+ccbfs
+__pycache__/
+results/run_*.out
+results/drat/*.drat
+results/drat/*.lrat
+paper/*.aux
+paper/*.log
+paper/*.out

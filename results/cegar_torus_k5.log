@@ -1,0 +1,403 @@
+== torus k=5 facets=1176 graphs=686 learned=2 t=Mon Nov 30 13:57:53 2026
+it 0 outer SAT 1.5s total 1s
+  class 0: 189 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 1: 178 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 270 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 234 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 305 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 1 outer SAT 1.2s total 32s
+  class 0: 143 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 278 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 154 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 261 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 340 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 2 outer SAT 1.3s total 65s
+  class 0: 228 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 75 facets DOMAIN (exact collapse+BFS) chain 53 links
+  class 2: 257 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 282 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 334 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 3 outer SAT 1.3s total 107s
+  class 0: 248 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 1: 122 facets not a domain; learned RIGID core 9 (class-bfs)
+  class 2: 194 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 282 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 330 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 4 outer SAT 1.3s total 233s
+  class 0: 256 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 75 facets DOMAIN (exact collapse+BFS) chain 51 links
+  class 2: 239 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 276 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 330 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 5 outer SAT 1.3s total 284s
+  class 0: 258 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 100 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 2: 214 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 272 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 332 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 6 outer SAT 1.2s total 364s
+  class 0: 262 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 111 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 162 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 319 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 322 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 7 outer SAT 1.2s total 433s
+  class 0: 191 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 246 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 270 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 314 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 155 facets not a domain; learned RIGID core 4 (class-bfs)
+it 8 outer SAT 1.2s total 476s
+  class 0: 87 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 1: 298 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 279 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 256 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 256 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 9 outer SAT 1.3s total 532s
+  class 0: 35 facets DOMAIN (exact collapse+BFS) chain 50 links
+  class 1: 327 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 248 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 275 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 291 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 10 outer SAT 1.2s total 571s
+  class 0: 116 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 211 facets not a domain; learned RIGID core 9 (class-bfs)
+  class 2: 272 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 253 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 324 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 11 outer SAT 1.5s total 663s
+  class 0: 37 facets DOMAIN (exact collapse+BFS) chain 46 links
+  class 1: 279 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 278 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 265 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 317 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 12 outer SAT 1.4s total 710s
+  class 0: 250 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 282 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 267 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 273 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 104 facets not a domain; learned RIGID core 7 (class-bfs)
+it 13 outer SAT 1.9s total 789s
+  class 0: 222 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 321 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 246 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 306 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 81 facets DOMAIN (exact collapse+BFS) chain 51 links
+it 14 outer SAT 1.3s total 831s
+  class 0: 281 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 333 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 249 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 298 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 15 facets DOMAIN (exact collapse+BFS) chain 46 links
+it 15 outer SAT 2.8s total 873s
+  class 0: 63 facets not a domain; learned RIGID core 19 (class-bfs)
+  class 1: 230 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 263 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 280 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 340 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 16 outer SAT 1.6s total 919s
+  class 0: 12 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 1: 277 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 261 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 322 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 304 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 17 outer SAT 1.4s total 962s
+  class 0: 255 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 206 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 295 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 91 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 4: 329 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 18 outer SAT 1.3s total 1025s
+  class 0: 271 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 239 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 256 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 93 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 317 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 19 outer SAT 1.5s total 1056s
+  class 0: 274 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 1: 307 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 46 facets DOMAIN (exact collapse+BFS) chain 54 links
+  class 4: 281 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 20 outer SAT 1.6s total 1120s
+  class 0: 258 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 303 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 271 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 109 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 235 facets not a domain; learned RIGID core 6 (class-bfs)
+it 21 outer SAT 1.8s total 1172s
+  class 0: 291 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 333 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 249 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 35 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 4: 268 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 22 outer SAT 1.5s total 1220s
+  class 0: 264 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 318 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 265 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 46 facets DOMAIN (exact collapse+BFS) chain 55 links
+  class 4: 283 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 23 outer SAT 2.8s total 1275s
+  class 0: 264 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 45 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 2: 299 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 306 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 262 facets not a domain; learned RIGID core 9 (class-bfs)
+it 24 outer SAT 1.3s total 1351s
+  class 0: 250 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 272 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 177 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 324 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 153 facets not a domain; learned RIGID core 6 (class-bfs)
+it 25 outer SAT 1.3s total 1400s
+  class 0: 255 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 282 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 207 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 333 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 99 facets DOMAIN (exact collapse+BFS) chain 55 links
+it 26 outer SAT 1.3s total 1438s
+  class 0: 240 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 312 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 228 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 3: 70 facets DOMAIN (exact collapse+BFS) chain 54 links
+  class 4: 326 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 27 outer SAT 1.9s total 1492s
+  class 0: 277 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 306 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 161 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 142 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 4: 290 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 28 outer SAT 1.3s total 1543s
+  class 0: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 318 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 31 facets DOMAIN (exact collapse+BFS) chain 46 links
+  class 3: 257 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 302 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 29 outer SAT 2.2s total 1612s
+  class 0: 294 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 1: 121 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 290 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 3: 271 facets not a domain; learned RIGID core 11 (class-bfs)
+  class 4: 200 facets not a domain; learned RIGID core 6 (class-bfs)
+it 30 outer SAT 2.1s total 1764s
+  class 0: 230 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 75 facets DOMAIN (exact collapse+BFS) chain 69 links
+  class 2: 328 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 3: 253 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 290 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 31 outer SAT 1.7s total 1818s
+  class 0: 267 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 46 facets DOMAIN (exact collapse+BFS) chain 51 links
+  class 2: 335 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 3: 247 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 281 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 32 outer SAT 7.3s total 1901s
+  class 0: 41 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 1: 311 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 253 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 261 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 310 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 33 outer SAT 2.3s total 1960s
+  class 0: 22 facets DOMAIN chain 6 links
+  class 1: 315 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 267 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 328 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 244 facets not a domain; learned RIGID core 6 (class-bfs)
+it 34 outer SAT 7.0s total 2038s
+  class 0: 258 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 315 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 47 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 232 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 324 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 35 outer SAT 5.3s total 2110s
+  class 0: 24 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 313 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 256 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 3: 258 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 325 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 36 outer SAT 3.9s total 2232s
+  class 0: 37 facets DOMAIN (exact collapse+BFS) chain 54 links
+  class 1: 314 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 252 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 253 facets not a domain; learned RIGID core 8 (class-bfs)
+  class 4: 320 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 37 outer SAT 2.1s total 2292s
+  class 0: 273 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 320 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 165 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 177 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 241 facets not a domain; learned RIGID core 4 (class-bfs)
+it 38 outer SAT 2.3s total 2354s
+  class 0: 277 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 293 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 280 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 3: 45 facets DOMAIN (exact collapse+BFS) chain 63 links
+  class 4: 281 facets not a domain; learned RIGID core 6 (class-bfs)
+it 39 outer SAT 1.4s total 2407s
+  class 0: 269 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 321 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 296 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 20 facets DOMAIN (exact collapse+BFS) chain 57 links
+  class 4: 270 facets not a domain; learned RIGID core 7 (class-bfs)
+it 40 outer SAT 1.6s total 2450s
+  class 0: 272 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 319 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 2: 302 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 3: 24 facets DOMAIN (exact collapse+BFS) chain 52 links
+  class 4: 259 facets not a domain; learned RIGID core 7 (class-bfs)
+it 41 outer SAT 2.9s total 2498s
+  class 0: 265 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 309 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 297 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 39 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 266 facets not a domain; learned RIGID core 8 (class-bfs)
+it 42 outer SAT 1.7s total 2588s
+  class 0: 268 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 37 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 2: 318 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 297 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 256 facets not a domain; learned RIGID core 6 (class-bfs)
+it 43 outer SAT 1.7s total 2634s
+  class 0: 261 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 27 facets DOMAIN (exact collapse+BFS) chain 66 links
+  [note] class 2: 8-facet set with no chain <= 16 links IS a domain (explicit verified chain, 47 links): bounded-L learning would be unsound
+  class 2: 286 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 3: 323 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 279 facets not a domain; learned RIGID core 6 (class-bfs)
+it 44 outer SAT 6.2s total 2710s
+  class 0: 269 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 81 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 265 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 254 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 4: 307 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 45 outer SAT 11.1s total 2772s
+  class 0: 272 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 272 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 2: 29 facets DOMAIN (exact collapse+BFS) chain 62 links
+  class 3: 303 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 4: 300 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 46 outer SAT 11.4s total 2863s
+  class 0: 48 facets DOMAIN (exact collapse+BFS) chain 50 links
+  class 1: 272 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 267 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 3: 287 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 4: 302 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 47 outer SAT 1.9s total 2945s
+  class 0: 255 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 304 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 259 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 41 facets DOMAIN (exact collapse+BFS) chain 63 links
+  class 4: 317 facets not a domain; learned RIGID core 5 (sat16-bfs)
+it 48 outer SAT 1.9s total 3004s
+  class 0: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 317 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 256 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 38 facets DOMAIN (exact collapse+BFS) chain 55 links
+  class 4: 297 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 49 outer SAT 4.5s total 3070s
+  class 0: 263 facets not a domain; learned RIGID core 7 (class-bfs)
+  [note] class 1: 10-facet set with no chain <= 16 links IS a domain (explicit verified chain, 51 links): bounded-L learning would be unsound
+  class 1: 313 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 2: 48 facets not a domain; learned RIGID core 4 (sat16-bfs)
+  class 3: 254 facets not a domain; learned RIGID core 7 (class-bfs)
+  [note] class 4: 5-facet set with no chain <= 16 links IS a domain (explicit verified chain, 38 links): bounded-L learning would be unsound
+  class 4: 298 facets not a domain; learned RIGID core 6 (sat32-bfs)
+it 50 outer SAT 8.2s total 3307s
+  class 0: 273 facets not a domain; learned RIGID core 6 (class-bfs)
+  [note] class 1: 6-facet set with no chain <= 16 links IS a domain (explicit verified chain, 38 links): bounded-L learning would be unsound
+  class 1: 306 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 2: 26 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 257 facets not a domain; learned RIGID core 9 (class-bfs)
+  class 4: 314 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 51 outer SAT 5.8s total 3426s
+  class 0: 246 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 301 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 60 facets DOMAIN (exact collapse+BFS) chain 55 links
+  class 3: 256 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 313 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 52 outer SAT 1.2s total 3506s
+  class 0: 255 facets not a domain; learned RIGID core 6 (class-bfs)
+  [note] class 1: 6-facet set with no chain <= 16 links IS a domain (explicit verified chain, 40 links): bounded-L learning would be unsound
+  class 1: 325 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 2: 31 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 250 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 315 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 53 outer SAT 1.6s total 3590s
+  class 0: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 307 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 179 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 3: 243 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 179 facets not a domain; learned RIGID core 5 (class-bfs)
+it 54 outer SAT 1.2s total 3670s
+  class 0: 281 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 309 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 315 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 244 facets not a domain; learned RIGID core 4 (class-bfs)
+  class 4: 27 facets DOMAIN (exact collapse+BFS) chain 59 links
+it 55 outer SAT 7.1s total 3733s
+  class 0: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 267 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 2: 279 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 267 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 95 facets DOMAIN (exact collapse+BFS) chain 71 links
+it 56 outer SAT 10.3s total 3806s
+  class 0: 267 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 250 facets not a domain; learned RIGID core 15 (class-bfs)
+  [note] class 2: 6-facet set with no chain <= 16 links IS a domain (explicit verified chain, 38 links): bounded-L learning would be unsound
+  class 2: 307 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 3: 39 facets DOMAIN (exact collapse+BFS) chain 54 links
+  class 4: 313 facets not a domain; learned RIGID core 6 (sat16-bfs)
+it 57 outer SAT 3.2s total 3993s
+  class 0: 263 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 265 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 2: 306 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 310 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 32 facets not a domain; learned RIGID core 4 (class-bfs)
+it 58 outer SAT 1.3s total 4048s
+  class 0: 269 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 247 facets not a domain; learned RIGID core 10 (class-bfs)
+  class 2: 313 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 3: 322 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 25 facets not a domain; learned RIGID core 4 (class-bfs)
+it 59 outer SAT 1.4s total 4134s
+  class 0: 270 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 243 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 2: 316 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 267 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 80 facets not a domain; learned RIGID core 4 (class-bfs)
+it 60 outer SAT 8.0s total 4222s
+  class 0: 251 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 262 facets not a domain; learned RIGID core 6 (class-bfs)
+  [note] class 2: 6-facet set with no chain <= 16 links IS a domain (explicit verified chain, 41 links): bounded-L learning would be unsound
+  class 2: 321 facets not a domain; learned RIGID core 6 (sat32-bfs)
+  class 3: 25 facets DOMAIN (exact collapse+BFS) chain 52 links
+  class 4: 317 facets not a domain; learned RIGID core 4 (sat16-bfs)
+it 61 outer SAT 10.9s total 4322s
+  class 0: 246 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 245 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 2: 336 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 286 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 4: 63 facets not a domain; learned RIGID core 4 (class-bfs)
+it 62 outer SAT 32.3s total 4435s
+  class 0: 281 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 304 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 242 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 3: 81 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 268 facets not a domain; learned RIGID core 7 (class-bfs)
+it 63 outer SAT 9.4s total 4533s
+  class 0: 266 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 1: 308 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 316 facets not a domain; learned RIGID core 5 (sat16-bfs)
+  class 3: 260 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 4: 26 facets not a domain; learned RIGID core 6 (class-bfs)
+it 64 outer SAT 1.4s total 4600s
+  class 0: 272 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 324 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 2: 308 facets not a domain; learned RIGID core 6 (sat16-bfs)
+  class 3: 245 facets not a domain; learned RIGID core 5 (class-bfs)
+  class 4: 27 facets DOMAIN (exact collapse+BFS) chain 45 links
+it 65 outer SAT 7.9s total 4674s
+  class 0: 265 facets not a domain; learned RIGID core 7 (class-bfs)
+  class 1: 288 facets not a domain; learned RIGID core 6 (class-bfs)
+  class 2: 49 facets DOMAIN (exact collapse+BFS) chain 67 links
+  class 3: 326 facets not a domain; learned RIGID core 5 (sat16-bfs)

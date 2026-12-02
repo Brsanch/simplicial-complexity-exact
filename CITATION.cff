@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use these certificates, manuscript, or software, please cite them using the metadata below."
+type: software
+title: "Exact Contiguity-Domain Decisions and a Certified Lower Bound for Strict Simplicial Complexity"
+abstract: "Computer-verified, not formally verified. Not peer reviewed. Exact chain-length-free contiguity-domain decision procedures via single-vertex moves, Barmak-Minian strong collapse, and 2-flag skeleton completion; solver-free counterexamples showing bounded-length obstruction learning is unsound for unbounded simplicial contiguity; a DRAT/LRAT-checked proof that SC_strict(T^2_7) >= 4 for the 7-vertex Csaszar torus; and an inclusion-minimal 9-vertex, 14-edge homotopic-yet-rigid 1-skeleton subcomplex of RP^2_6 x RP^2_6."
+authors:
+  - family-names: Sanchez
+    given-names: Bryan
+    orcid: "https://orcid.org/0009-0000-6080-5407"
+    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.24735368"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/Brsanch/simplicial-complexity-exact"
+keywords:
+  - simplicial complexity
+  - topological complexity
+  - contiguous simplicial maps
+  - strong collapse
+  - Csaszar torus
+  - real projective plane
+  - propositional satisfiability
+references:
+  - type: article
+    authors:
+      - family-names: Farber
+        given-names: Michael
+    title: "Topological complexity of motion planning"
+    journal: "Discrete & Computational Geometry"
+    volume: 29
+    issue: 2
+    start: 211
+    end: 221
+    year: 2003
+    doi: "10.1007/s00454-002-0760-9"
+  - type: article
+    authors:
+      - family-names: "González"
+        given-names: "Jesús"
+    title: "Simplicial complexity: piecewise linear motion planning in robotics"
+    journal: "New York Journal of Mathematics"
+    volume: 24
+    start: 279
+    end: 292
+    year: 2018
+  - type: article
+    authors:
+      - family-names: Barmak
+        given-names: Jonathan A.
+      - family-names: Minian
+        given-names: "Elías G."
+    title: "Strong homotopy types, nerves and collapses"
+    journal: "Discrete & Computational Geometry"
+    volume: 47
+    issue: 2
+    start: 301
+    end: 328
+    year: 2012
+    doi: "10.1007/s00454-011-9357-5"
+  - type: article
+    authors:
+      - family-names: Perez
+        given-names: M.
+      - family-names: Flores
+        given-names: J.
+    title: "Explicit covers and rigid obstructions for simplicial complexity: from spheres to surfaces"
+    year: 2026
+    doi: "10.48550/arXiv.2611.33804"
+    identifiers:
+      - type: other
+        value: "arXiv:2611.33804"

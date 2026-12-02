@@ -1,0 +1,31 @@
+{
+  "complex": "rp2",
+  "description": "Inclusion-minimal 9-vertex, 14-edge rigid 1-skeleton subcomplex G_9 of RP2_6 x RP2_6 whose projections are continuously homotopic (passing the H^1(RP2_6; Z_2) coboundary test), with singleton contiguity class {[pi_1|G_9]} = {pi_1|G_9} (|[pi_1|G_9]| = 1, |[pi_2|G_9]| = 28200).",
+  "num_vertices": 9,
+  "num_edges": 14,
+  "vertices_grid": [[0, 1], [1, 2], [2, 3], [2, 4], [3, 3], [4, 3], [4, 4], [5, 4], [5, 5]],
+  "edges": [
+    [1, 16], [1, 27], [1, 35],
+    [8, 15], [8, 27], [8, 34],
+    [15, 21], [15, 34],
+    [16, 28], [16, 35],
+    [21, 28], [21, 35],
+    [27, 34],
+    [28, 35]
+  ],
+  "pi1_component_size": 1,
+  "pi2_component_size": 28200,
+  "z2_coboundary_valid": true,
+  "skeleton_compression_summary_rp2_k5": {
+    "learned_4simplex_rigid_sets": 431,
+    "proved_rigid_on_1skeleton_cap_30k": 71,
+    "proved_rigid_on_1skeleton_cap_200k": 129,
+    "proved_rigid_on_1skeleton_cap_300k": 151,
+    "domain_on_1skeleton": 0,
+    "rigid_on_2skeleton": 431,
+    "unique_min_1skel_cores_with_swap": 128,
+    "unique_2skel_cores_with_swap": 720,
+    "total_skeleton_swap_cuts_tested": 848,
+    "k5_outer_status_with_848_cuts": "SAT"
+  }
+}

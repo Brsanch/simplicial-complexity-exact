@@ -1,0 +1,6 @@
+== mobius k=3 facets=150 graphs=150 learned=0 t=Mon Nov 30 13:48:01 2026
+it 0 outer SAT 0.1s total 0s
+  class 0: 46 facets DOMAIN chain 9 links
+  class 1: 57 facets DOMAIN chain 10 links
+  class 2: 47 facets DOMAIN chain 5 links
+FOUND 3-cover of mobius: SC_strict <= 2

@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Contiguity-Domain Decisions and a Certified Lower Bound for Strict Simplicial Complexity},
+  pdfauthor={Bryan Sanchez},
+  pdfsubject={Strict simplicial complexity, contiguous simplicial maps, strong collapse, Csaszar torus, SAT proof certificates},
+  pdfkeywords={simplicial complexity, contiguous simplicial maps, strong collapse, Csaszar torus, propositional satisfiability}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\SCs}{\mathrm{SC}_{\mathrm{strict}}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\Simp}{\mathrm{Simp}}
+\newcommand{\Flag}{\mathrm{Flag}_2}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\lk}{\mathrm{lk}}
+
+\title{Exact Contiguity-Domain Decisions and a Certified Lower Bound for Strict Simplicial Complexity}
+
+\author{%
+  Bryan Sanchez\thanks{%
+    Independent Researcher.
+    E-mail: \texttt{bryansanchez.bas@gmail.com}.
+    ORCID: \href{https://orcid.org/0009-0000-6080-5407}{0009-0000-6080-5407}.}
+}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The strict simplicial complexity $\SCs(K)$ of a finite simplicial complex $K$, corresponding to Gonz\'alez's simplicial complexity at barycentric subdivision level zero, is one less than the minimum number of contiguity domains covering the ordered staircase product $K \times K$. We develop an exact, chain-length-free decision procedure for testing whether a subcomplex $D \subseteq K \times K$ is a contiguity domain by combining the single-vertex-move characterization of contiguity classes with Barmak--Minian strong collapse, and prove that whenever every minimal non-face of $K$ has cardinality at most three, domain testing depends only on the two-skeleton $D^{(2)}$ via its two-flag completion. Using this exact decider, we show that lazy obstruction learning from bounded-length contiguity failures is unsound for unbounded contiguity: explicit subcomplexes in $\RP^2_6 \times \RP^2_6$ and $T^2_7 \times T^2_7$ admit no contiguity chain of sixteen or fewer links yet are genuine contiguity domains joined by verified chains of $35$ to $59$ links. Restricting learning to exactly rigid subcomplexes yields $\SCs(T^2_7) \ge 4$ for the seven-vertex Cs\'asz\'ar torus, improving the previous lower bound $\SCs(T^2_7) \ge 3$ via two small combinatorially rigid subcomplexes whose coordinate projections are continuously homotopic, verified by a DRAT/LRAT unsatisfiability proof. Finally, we exhibit an inclusion-minimal nine-vertex, fourteen-edge one-skeleton obstruction in $\RP^2_6 \times \RP^2_6$ whose projections are homotopic yet whose first projection forms a singleton contiguity class.
+\end{abstract}
+
+\noindent\textbf{Keywords:} simplicial complexity; contiguous simplicial maps; strong collapse; Cs\'asz\'ar torus; propositional satisfiability.
+
+\smallskip
+\noindent\textbf{Mathematics Subject Classification (2020):} 55M30, 55U10, 57Q15, 68V15.
+
+\section{Introduction}
+
+Farber's topological complexity $\TC(X)$ measures the navigational complexity of motion planning on a path-connected space $X$ as one less than the Lusternik--Schnirelmann Schwarz genus of the free-path fibration $X^{[0,1]} \to X \times X$ \cite{farber2003} (using the reduced convention under which $\TC$ of a contractible space is $0$). To obtain a combinatorially defined counterpart on finite triangulations, Gonz\'alez \cite{gonzalez2018} replaced open covers and continuous homotopies by subcomplex covers of iterated barycentric subdivisions of $K \times K$ on which the coordinate projections $\pi_1, \pi_2$ lie in the same simplicial contiguity class, proving that the limit over subdivisions recovers $\TC(|K|)$.
+
+Recently, Perez and Flores \cite{perez2026} studied the unsubdivided invariant $\SCs(K)$, defined directly on the ordered Eilenberg--Zilber (staircase) triangulation of $K \times K$ at subdivision level zero. Because simplicial contiguity without subdivision is strictly more rigid than continuous homotopy, $\SCs(K)$ frequently exceeds $\TC(|K|)$. Combining constructive star covers and stochastic chain search with propositional lower bounds from $\Z_2$-cocycle winding and graphs of order-preserving simplicial self-maps, Perez and Flores determined $\SCs(M_5) = 2 > 1 = \TC(|M_5|)$ for the five-vertex M\"obius band and established the brackets
+\[
+  4 \le \SCs(\RP^2_6) \le 5, \qquad
+  3 \le \SCs(T^2_7) \le 10, \qquad
+  4 \le \SCs(K^2_8) \le 9
+\]
+for the six-vertex hemi-icosahedron $\RP^2_6$, the seven-vertex Cs\'asz\'ar torus $T^2_7$ \cite{csaszar1949}, and Cervone's eight-vertex Klein bottle triangulation $K^2_8$ ($24_2$) \cite{cervone1994}.
+
+A central algorithmic difficulty in computing $\SCs(K)$ is that the definition of contiguity domain places no upper bound on the length $L$ of a contiguity chain $\pi_1|_D = \varphi_0 \sim_1 \varphi_1 \sim_1 \cdots \sim_1 \varphi_L = \pi_2|_D$ of simplicial maps $D \to K$. Bounded-horizon SAT encodings test whether a chain of at most $L$ links exists for a chosen cutoff (such as $L \le 12$ in \cite{perez2026}), leaving open whether failure at bound $L$ certifies true rigidity for chains of arbitrary length.
+
+This note resolves that methodological question and sharpens the surface lower bounds through three results. First, in Section~\ref{sec:decider}, we give self-contained proofs that contiguity classes in $\Simp(D, K)$ coincide with connected components of the single-vertex-move graph (Proposition~\ref{prop:svm}), that Barmak--Minian strong collapse \cite{barmak2012} of $D$ induces a bijection on contiguity classes of maps into $K$ with explicit chain lifting (Proposition~\ref{prop:collapse}), and that whenever every minimal non-face of $K$ has cardinality at most $3$---a condition satisfied by every connected $2$-manifold triangulation other than $\partial\Delta^3$---domain testing on $D$ is equivalent to domain testing on the two-flag completion $\Flag(D^{(2)})$ of its two-skeleton (Proposition~\ref{prop:flag2}). Second, in Section~\ref{sec:unsound}, we prove that learning domain obstructions from bounded-length chain failure is unsound for unbounded contiguity (Theorem~\ref{thm:unsound}): we exhibit explicit facet sets in $\RP^2_6 \times \RP^2_6$ and $T^2_7 \times T^2_7$ whose strong-collapsed cores have exact multi-vertex contiguity distance $15$ to $19$ (so no chain of $\le 14$ or $\le 16$ links exists), yet which admit verified contiguity chains of $35$ to $59$ links. Third, in Section~\ref{sec:torus}, we prove $\SCs(T^2_7) \ge 4$ (Theorem~\ref{thm:torus}), improving the lower bound of \cite{perez2026} by adjoining two small exactly rigid subcomplexes ($5$ and $4$ facets) whose projections pass the integral $H^1(T^2_7; \Z) \cong \Z^2$ coboundary test and are therefore continuously homotopic on $|T^2_7| \cong T^2 = K(\Z^2, 1)$, and checking the resulting $17{,}836$-variable propositional refutation with \texttt{drat-trim} and \texttt{lrat-check}. Section~\ref{sec:rp2} analyzes one- and two-skeleton obstructions on $\RP^2_6 \times \RP^2_6$, exhibiting an inclusion-minimal $9$-vertex, $14$-edge graph whose projections are homotopic yet whose first projection forms a singleton contiguity class (Proposition~\ref{prop:rp2graph}), and explaining why $k = 5$ on $\RP^2_6$ remains open.
+
+\section{Exact Contiguity Decisions and Two-Skeleton Equivalence}
+\label{sec:decider}
+
+Let $K$ be a finite abstract simplicial complex on an ordered vertex set $V(K) = \{0, 1, \dots, n - 1\}$; for any complex $X$, write $\mathcal{M}(X)$ for its set of maximal simplices (facets when $X$ is pure). For finite simplicial complexes $D$ and $K$, write $\Simp(D, K)$ for the set of simplicial vertex maps $\varphi : V(D) \to V(K)$, meaning $\varphi(\sigma) \in K$ for every non-empty simplex $\sigma \in D$. Two maps $\varphi, \psi \in \Simp(D, K)$ are \emph{contiguous}, written $\varphi \sim_1 \psi$, if $\varphi(\sigma) \cup \psi(\sigma) \in K$ for every $\sigma \in D$. A \emph{contiguity chain} of length $L \ge 0$ from $\varphi$ to $\psi$ is a sequence $\varphi = \varphi_0 \sim_1 \varphi_1 \sim_1 \cdots \sim_1 \varphi_L = \psi$ in $\Simp(D, K)$; when such a chain exists we write $\varphi \sim \psi$, and denote by $\mathrm{dist}_D(\varphi, \psi) \in \Z_{\ge 0} \cup \{\infty\}$ the minimum length $L$ of a contiguity chain joining $\varphi$ and $\psi$ \cite{spanier1966}.
+
+The \emph{ordered (staircase) product} $K \times K$ has vertex set $V(K \times K) \subseteq V(K) \times V(K)$ and simplices consisting of all non-empty subsets $\{(a_0, b_0), \dots, (a_m, b_m)\}$ that can be ordered with $a_0 \le \cdots \le a_m$ and $b_0 \le \cdots \le b_m$ such that $\{a_0, \dots, a_m\} \in K$ and $\{b_0, \dots, b_m\} \in K$. When $K$ is pure of dimension $2$ with $F$ triangular facets, $K \times K$ is pure of dimension $4$ with $\binom{4}{2} F^2 = 6 F^2$ facets, corresponding to the $\binom{4}{2} = 6$ monotone lattice paths through each $3 \times 3$ vertex grid $\sigma \times \tau$. The coordinate projections $\pi_1(a, b) = a$ and $\pi_2(a, b) = b$ define simplicial maps $\pi_1, \pi_2 : K \times K \to K$.
+
+\begin{definition}
+A subcomplex $D \subseteq K \times K$ is a \emph{contiguity domain} if $\pi_1|_D \sim \pi_2|_D$ in $\Simp(D, K)$, and is \emph{rigid} otherwise (that is, $\mathrm{dist}_D(\pi_1|_D, \pi_2|_D) = \infty$). The \emph{strict simplicial complexity} $\SCs(K)$ is the least integer $k - 1 \ge 0$ such that $K \times K = D_1 \cup \cdots \cup D_k$ for $k$ contiguity domains $D_1, \dots, D_k \subseteq K \times K$ \cite{gonzalez2018,perez2026}.
+\end{definition}
+
+Because intermediate maps in $\Simp(D, K)$ take values in the fixed ambient target $K$ rather than in $D$, being a contiguity domain is downward-closed under subcomplex inclusion.
+
+\begin{lemma}[Hereditary monotonicity]
+\label{lem:hereditary}
+Let $S \subseteq D \subseteq K \times K$ be subcomplexes with inclusion $\iota : S \hookrightarrow D$. Then $\mathrm{dist}_S(\pi_1|_S, \pi_2|_S) \le \mathrm{dist}_D(\pi_1|_D, \pi_2|_D)$. In particular, if $D$ is a contiguity domain then $S$ is a contiguity domain, and if $S$ is rigid then no subcomplex $D \supseteq S$ is a contiguity domain. Consequently, $K \times K$ admits a cover by $k$ contiguity domains if and only if $\mathcal{M}(K \times K)$ admits a partition $F_1 \sqcup \cdots \sqcup F_k$ such that each generated subcomplex $\overline{F_j}$ is a contiguity domain.
+\end{lemma}
+
+\begin{proof}
+If $\pi_1|_D = \varphi_0 \sim_1 \cdots \sim_1 \varphi_L = \pi_2|_D$ is a contiguity chain in $\Simp(D, K)$, then the restrictions $\psi_r = \varphi_r \circ \iota : V(S) \to V(K)$ satisfy $\psi_r(\sigma) = \varphi_r(\sigma) \in K$ and $\psi_r(\sigma) \cup \psi_{r+1}(\sigma) = \varphi_r(\sigma) \cup \varphi_{r+1}(\sigma) \in K$ for every $\sigma \in S$ and $0 \le r < L$, witnessing $\mathrm{dist}_S(\pi_1|_S, \pi_2|_S) \le L$. Given any cover $K \times K = D_1 \cup \cdots \cup D_k$ by contiguity domains, assigning each maximal simplex $f \in \mathcal{M}(K \times K)$ to a single index $j$ with $f \in D_j$ yields $\overline{F_j} \subseteq D_j$, so each $\overline{F_j}$ remains a contiguity domain.
+\end{proof}
+
+To decide whether $\pi_1|_D \sim \pi_2|_D$ without imposing a chain-length cutoff, define the \emph{single-vertex-move graph} $G(D, K)$ on vertex set $\Simp(D, K)$, where $\varphi, \varphi' \in \Simp(D, K)$ are adjacent if and only if they differ at a single vertex $x \in V(D)$ and satisfy $\varphi(\sigma) \cup \{\varphi'(x)\} \in K$ for every maximal simplex $\sigma \in \mathcal{M}(D)$ containing $x$.
+
+\begin{proposition}[Single-vertex-move characterization]
+\label{prop:svm}
+For any finite simplicial complexes $D$ and $K$, two maps $\varphi, \psi \in \Simp(D, K)$ satisfy $\varphi \sim \psi$ if and only if they belong to the same connected component of $G(D, K)$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\varphi$ and $\varphi'$ are adjacent in $G(D, K)$, differing only at $x \in V(D)$. Every simplex $\tau \in D$ is contained in some $\sigma \in \mathcal{M}(D)$. If $x \notin \tau$, then $\varphi(\tau) \cup \varphi'(\tau) = \varphi(\tau) \in K$; if $x \in \tau \subseteq \sigma$, then $\varphi(\tau) \cup \varphi'(\tau) \subseteq \varphi(\sigma) \cup \{\varphi'(x)\} \in K$, whence $\varphi(\tau) \cup \varphi'(\tau) \in K$. Thus $\varphi \sim_1 \varphi'$, and every walk in $G(D, K)$ is a contiguity chain.
+
+Conversely, by induction on chain length it suffices to refine a single contiguity step $\varphi \sim_1 \psi$ into a walk in $G(D, K)$. Write $V(D) = \{x_1, \dots, x_m\}$ and define $\eta_0, \dots, \eta_m : V(D) \to V(K)$ by $\eta_r(x_i) = \psi(x_i)$ for $i \le r$ and $\eta_r(x_i) = \varphi(x_i)$ for $i > r$, so $\eta_0 = \varphi$ and $\eta_m = \psi$. For every $r$ and every $\tau \in D$, we have $\eta_r(\tau) \subseteq \varphi(\tau) \cup \psi(\tau) \in K$, so $\eta_r \in \Simp(D, K)$. For $1 \le r \le m$, either $\eta_{r-1} = \eta_r$ (when $\varphi(x_r) = \psi(x_r)$) or $\eta_{r-1}$ and $\eta_r$ differ solely at $x_r$, with $\eta_{r-1}(\sigma) \cup \{\eta_r(x_r)\} = \eta_{r-1}(\sigma) \cup \eta_r(\sigma) \subseteq \varphi(\sigma) \cup \psi(\sigma) \in K$ for every $\sigma \in \mathcal{M}(D)$ containing $x_r$. Deleting consecutive duplicates gives a path in $G(D, K)$ from $\varphi$ to $\psi$.
+\end{proof}
+
+Directly searching $G(D, K)$ on a subcomplex with $|V(D)| \approx 25$ is intractable when $|V(K)|^m$ is large, but Barmak--Minian strong collapse \cite{barmak2012} shrinks $D$ beforehand without altering contiguity classes. Recall that a vertex $x \in V(D)$ is \emph{dominated} by $x' \in V(D) \setminus \{x\}$ in $D$ if $x' \in \sigma$ for every maximal simplex $\sigma \in \mathcal{M}(D)$ containing $x$. Let $D \setminus x = \{\tau \in D : x \notin \tau\}$ be the deletion subcomplex, $\iota : D \setminus x \hookrightarrow D$ the inclusion, and $r : V(D) \to V(D \setminus x)$ the retraction sending $x \mapsto x'$ and fixing every $y \neq x$.
+
+\begin{proposition}[Invariance under strong collapse]
+\label{prop:collapse}
+Let $D$ be any finite simplicial complex (pure or non-pure) in which $x$ is dominated by $x'$. Then $r \in \Simp(D, D \setminus x)$, $r \circ \iota = \id_{D \setminus x}$, and $\iota \circ r \sim_1 \id_D$ in $\Simp(D, D)$. Consequently, for any target complex $K$ and any $\varphi, \psi \in \Simp(D, K)$, one has $\varphi \sim \psi$ in $\Simp(D, K)$ if and only if $\varphi|_{D \setminus x} \sim \psi|_{D \setminus x}$ in $\Simp(D \setminus x, K)$. Moreover, if $D = D_0 \searrow\!\!\searrow D_1 \searrow\!\!\searrow \cdots \searrow\!\!\searrow D_s$ via dominated removals $(x_1, x'_1), \dots, (x_s, x'_s)$ with step retractions $r_j : D_{j-1} \to D_j$, composite retractions $\tilde{r}_j = r_j \circ \cdots \circ r_1 : D \to D_j$ ($\tilde{r}_0 = \id_D$), inclusions $\iota_j : D_j \hookrightarrow D$, and $R_j = \iota_j \circ \tilde{r}_j : D \to D$, then for any contiguity chain $\psi_0 \sim_1 \cdots \sim_1 \psi_M$ from $\pi_1|_{D_s}$ to $\pi_2|_{D_s}$ in $\Simp(D_s, K)$,
+\[
+  \pi_1 \circ R_0 \sim_1 \pi_1 \circ R_1 \sim_1 \cdots \sim_1 \pi_1 \circ R_s = \psi_0 \circ \tilde{r}_s \sim_1 \cdots \sim_1 \psi_M \circ \tilde{r}_s = \pi_2 \circ R_s \sim_1 \cdots \sim_1 \pi_2 \circ R_0
+\]
+is a valid contiguity chain from $\pi_1|_D$ to $\pi_2|_D$ in $\Simp(D, K)$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau \in D$. Choose $\sigma \in \mathcal{M}(D)$ with $\tau \subseteq \sigma$. If $x \notin \tau$, then $\iota(r(\tau)) \cup \tau = \tau \in D$. If $x \in \tau$, then $x \in \sigma$, so $x' \in \sigma$ by domination; hence $\iota(r(\tau)) \cup \tau = (\tau \setminus \{x\}) \cup \{x'\} \cup \tau = \tau \cup \{x'\} \subseteq \sigma \in D$. Thus $r(\tau) \in D \setminus x$ and $\iota \circ r \sim_1 \id_D$. If $\varphi \sim \psi$ on $D$, restriction along $\iota : D \setminus x \hookrightarrow D$ immediately gives $\varphi|_{D \setminus x} \sim \psi|_{D \setminus x}$. Conversely, if $\varphi|_{D \setminus x} = \chi_0 \sim_1 \cdots \sim_1 \chi_M = \psi|_{D \setminus x}$ on $D \setminus x$, precomposing with $r$ yields $\varphi \circ \iota \circ r \sim \psi \circ \iota \circ r$ on $D$, and postcomposing $\id_D \sim_1 \iota \circ r$ with $\varphi$ and $\psi$ gives $\varphi \sim_1 \varphi \circ \iota \circ r$ and $\psi \circ \iota \circ r \sim_1 \psi$. At step $j$, precomposing $\iota_{D_j \hookrightarrow D_{j-1}} \circ r_j \sim_1 \id_{D_{j-1}}$ with $\tilde{r}_{j-1}$ and postcomposing with $\iota_{j-1}$ gives $R_j \sim_1 R_{j-1}$, yielding the explicit lifted chain on $D$.
+\end{proof}
+
+Combining Propositions~\ref{prop:svm} and~\ref{prop:collapse} yields a sound, termination-guaranteed exact decider on small cores: collapse $D$ greedily to a minimal core $D_s$ having no dominated vertices, and run bidirectional breadth-first search (BFS) in $G(D_s, K)$ from $\pi_1|_{D_s}$ and $\pi_2|_{D_s}$ (expanding the smaller frontier at each step). If the frontiers meet, lifting via Proposition~\ref{prop:collapse} produces an explicit verified contiguity chain on $D$; if either frontier is exhausted without meeting, $D_s$---and hence $D$---is proved rigid for chains of every length.
+
+Next, recall that a non-empty subset $N \subseteq V(K)$ is a \emph{minimal non-face} of $K$ if $N \notin K$ while every non-empty proper subset of $N$ belongs to $K$. For any subcomplex $S$ of dimension at most $2$ (determined by its vertices $V(S)$, edges $E(S)$, and triangles $T(S)$), define its \emph{two-flag completion} $\Flag(S)$ on $V(S)$ as the abstract simplicial complex whose simplices are all non-empty subsets $C \subseteq V(S)$ such that every $2$-subset of $C$ lies in $E(S)$ and every $3$-subset of $C$ lies in $T(S)$.
+
+\begin{proposition}[Two-skeleton and two-flag equivalence]
+\label{prop:flag2}
+Suppose every minimal non-face of $K$ has cardinality at most $3$. Then for every finite simplicial complex $D$ with two-skeleton $D^{(2)}$, one has $\Simp(D, K) = \Simp(D^{(2)}, K) = \Simp(\Flag(D^{(2)}), K)$, and for all $\varphi, \psi : V(D) \to V(K)$,
+\[
+  \varphi \sim_1 \psi \text{ on } D
+  \;\Longleftrightarrow\;
+  \varphi \sim_1 \psi \text{ on } D^{(2)}
+  \;\Longleftrightarrow\;
+  \varphi \sim_1 \psi \text{ on } \Flag(D^{(2)}).
+\]
+In particular, every triangulation $K$ of a connected $2$-manifold (with or without boundary) other than $\partial\Delta^3$ satisfies the minimal non-face hypothesis, so $D \subseteq K \times K$ is a contiguity domain if and only if $D^{(2)}$ (equivalently $\Flag(D^{(2)})$) is a contiguity domain.
+\end{proposition}
+
+\begin{proof}
+Since $(\Flag(D^{(2)}))^{(2)} = D^{(2)}$ and $D^{(2)} \subseteq D \subseteq \Flag(D^{(2)})$, it suffices to show that for any complex $X$ and maps $\varphi, \psi : V(X) \to V(K)$, if $\varphi(\tau) \cup \psi(\tau) \in K$ for all $\tau \in X^{(2)}$, then $\varphi(\sigma) \cup \psi(\sigma) \in K$ for all $\sigma \in X$ (taking $\psi = \varphi$ gives $\Simp(X, K) = \Simp(X^{(2)}, K)$). By the minimal non-face hypothesis on $K$, a non-empty subset $U \subseteq V(K)$ belongs to $K$ if and only if every subset $W \subseteq U$ with $1 \le |W| \le 3$ belongs to $K$. Given $\sigma \in X$ and $W = \{w_1, \dots, w_r\} \subseteq \varphi(\sigma) \cup \psi(\sigma)$ with $1 \le r \le 3$, pick $x_i \in \sigma$ such that $w_i \in \{\varphi(x_i), \psi(x_i)\}$ for $1 \le i \le r$. Then $\tau = \{x_1, \dots, x_r\} \subseteq \sigma$ satisfies $1 \le |\tau| \le 3$, so $\tau \in X^{(2)}$. Hence $W \subseteq \varphi(\tau) \cup \psi(\tau) \in K$, so $W \in K$, proving $\varphi(\sigma) \cup \psi(\sigma) \in K$.
+
+Finally, suppose $K$ triangulates a connected $2$-manifold (with or without boundary), so $\dim K = 2$ and the link $\lk_K(v)$ of every vertex $v \in V(K)$ is homeomorphic to $S^1$ or $[0, 1]$. Any minimal non-face $N$ of size $\ge 4$ satisfies $|N| = 4$ (as no $4$-subset is a face) with all four $3$-subsets of $N$ in $K$, forming an embedded $\partial\Delta^3 \subseteq K$. For each $v \in N$, $\lk_{\partial\Delta^3}(v) \cong S^1$ is a closed $1$-manifold embedded in $\lk_K(v)$ and therefore equals $\lk_K(v)$; thus no simplex of $K \setminus \partial\Delta^3$ contains any vertex of $N$, and connectedness of $K$ forces $K = \partial\Delta^3$.
+\end{proof}
+
+\begin{remark}
+While $D^{(2)}$ and $\Flag(D^{(2)})$ induce identical contiguity graphs into $K$, passing from $D^{(2)}$ to $\Flag(D^{(2)})$ is essential algorithmically: the $2$-skeleton of a single $4$-simplex $\Delta^4$ has no dominated vertices as a $2$-complex, whereas $\Flag((\Delta^4)^{(2)}) = \Delta^4$ strongly collapses to a single vertex.
+\end{remark}
+
+\section{Unsoundness of Bounded-Length Obstruction Learning}
+\label{sec:unsound}
+
+In counterexample-guided abstraction refinement (CEGAR) for $\SCs(K)$, an outer solver proposes a partition of $\mathcal{M}(K \times K)$ into $k$ candidate classes, and an inner solver tests whether each class $F_j$ generates a contiguity domain. When a bounded-length inner encoding finds that $\overline{F_j}$ admits no contiguity chain of length $\le L$, a natural heuristic---used at $L \le 12$ in the lazy obstruction loop of \cite{perez2026}---extracts a minimal subset $Z \subseteq F_j$ having no chain of length $\le L$ and adds the blocking clause $\bigvee_{f \in Z} \neg x_{f,i}$ across all classes $i$. That clause is sound for $\SCs(K)$ only if ``no chain of length $\le L$'' implies true rigidity ($\mathrm{dist}_{\overline{Z}}(\pi_1, \pi_2) = \infty$). Theorem~\ref{thm:unsound} shows that this implication fails even on five- and six-facet subsets of $T^2_7 \times T^2_7$ and $\RP^2_6 \times \RP^2_6$.
+
+Here and throughout, vertex labelings and facet lists follow \cite{perez2026}:
+\begin{align*}
+  \RP^2_6 &: \{(0,1,2),(0,2,3),(0,3,4),(0,4,5),(0,1,5),(1,2,4),(2,3,5),(1,3,4),(2,4,5),(1,3,5)\}, \\
+  T^2_7   &: \bigl\{\text{sorted}(i, i+1, i+3) \bmod 7,\; \text{sorted}(i, i+2, i+3) \bmod 7 : 0 \le i < 7\bigr\},
+\end{align*}
+ordered in the product $K \times K$ by outer facet pair $(\sigma_a, \sigma_b)$ and lexicographic $t$-step positions in $\binom{\{0,1,2,3\}}{2}$ (reproducing the $600$ and $1{,}176$ product facets of \cite{perez2026}).
+
+\begin{theorem}[Unsoundness of bounded-$L$ obstruction cuts]
+\label{thm:unsound}
+There exist subcomplexes $D \subseteq K \times K$ for $K \in \{\RP^2_6, T^2_7\}$ satisfying $15 \le \mathrm{dist}_D(\pi_1|_D, \pi_2|_D) < \infty$ (and $17 \le \mathrm{dist}_D(\pi_1|_D, \pi_2|_D) < \infty$). Specifically:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item In $T^2_7 \times T^2_7$, the $5$-facet subcomplex $D_5 = \overline{\{87, 190, 267, 278, 459\}}$ ($19$ vertices) and the $6$-facet subcomplex $D_6 = \overline{\{124, 169, 259, 393, 451, 486\}}$ ($21$ vertices) strongly collapse to the induced $6$-vertex subcomplexes $C_5 \subseteq D_5$ on $\{(1,0),\, \allowbreak (2,3),\, \allowbreak (3,4),\, \allowbreak (4,3),\, \allowbreak (5,6),\, \allowbreak (6,5)\}$ and $C_6 \subseteq D_6$ on $\{(1,0),\, \allowbreak (2,0),\, \allowbreak (3,1),\, \allowbreak (4,2),\, \allowbreak (5,5),\, \allowbreak (6,6)\}$, with $|\Simp(C_5, T^2_7)| = 47{,}089$, $|\Simp(C_6, T^2_7)| = 74{,}431$, and exact multi-vertex distances $\mathrm{dist}_{C_5}(\pi_1|_{C_5}, \pi_2|_{C_5}) = 15$ and $\mathrm{dist}_{C_6}(\pi_1|_{C_6}, \pi_2|_{C_6}) = 17$. Yet both $D_5$ and $D_6$ are contiguity domains, each admitting an explicit $38$-link contiguity chain.
+  \item In $\RP^2_6 \times \RP^2_6$, the $6$-facet subcomplex $D'_6 = \overline{\{47,\, \allowbreak 217,\, \allowbreak 267,\, \allowbreak 380,\, \allowbreak 403,\, \allowbreak 427\}}$ ($19$ vertices) strongly collapses to the induced $8$-vertex subcomplex $C'_6 \subseteq D'_6$ on $\{(1,0),\, \allowbreak (1,1),\, \allowbreak (2,3),\, \allowbreak (2,4),\, \allowbreak (3,3),\, \allowbreak (4,3),\, \allowbreak (5,4),\, \allowbreak (5,5)\}$, with $|\Simp(C'_6, \RP^2_6)| = 332{,}496$ and exact multi-vertex distance $\mathrm{dist}_{C'_6}(\pi_1|_{C'_6}, \pi_2|_{C'_6}) = 19$, while admitting an explicit $35$-link contiguity chain on $D'_6$.
+\end{enumerate}
+Consequently, forbidding minimal facet subsets that have no contiguity chain of length $L \le 16$ (and a fortiori $L \le 12$) eliminates genuine contiguity domains.
+\end{theorem}
+
+\begin{proof}
+Because strong collapse removes dominated vertices sequentially, each collapsed core $C \in \{C_5, C_6, C'_6\}$ is an induced subcomplex of the corresponding $D \in \{D_5, D_6, D'_6\}$. By Lemma~\ref{lem:hereditary}, $\mathrm{dist}_D(\pi_1|_D, \pi_2|_D) \ge \mathrm{dist}_C(\pi_1|_C, \pi_2|_C)$. Note that $\mathrm{dist}_C$ denotes graph distance in the full multi-vertex contiguity relation $\sim_1$ on $\Simp(C, K)$, where arbitrarily many vertices of $C$ may move simultaneously in a single link. Exhaustive breadth-first search over the finite sets $\Simp(C_5, T^2_7)$, $\Simp(C_6, T^2_7)$, and $\Simp(C'_6, \RP^2_6)$ establishes $\mathrm{dist}_{C_5} = 15$, $\mathrm{dist}_{C_6} = 17$, and $\mathrm{dist}_{C'_6} = 19$. Thus $D_5$, $D_6$, and $D'_6$ admit no contiguity chains of lengths $\le 14$, $\le 16$, and $\le 18$, respectively. Conversely, bidirectional single-vertex-move BFS on $C_5, C_6, C'_6$ followed by Proposition~\ref{prop:collapse} retraction lifting constructs explicit chains of $38$, $38$, and $35$ links on $D_5, D_6, D'_6$, each verified directly from the definition of simplicial contiguity on every maximal simplex.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Eleven verified contiguity domains arising as minimal bounded-$L$ unsatisfiable cores during CEGAR on $\RP^2_6$ and $T^2_7$. Each subset has no chain of length $\le L_{\mathrm{UNSAT}}$, yet admits a verified contiguity chain of $L_{\mathrm{found}}$ links.}
+\label{tab:unsound}
+\footnotesize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Complex & $|F|$ & $|V(D)|$ & $|V(C)|$ & $L_{\mathrm{UNSAT}}$ & $\mathrm{dist}_C$ & Facet indices in $K \times K$ ($L_{\mathrm{found}}$) \\
+\midrule
+$\RP^2_6$ & $6$  & $19$ & $8$  & $16$ & $19$ & $\{47, 217, 267, 380, 403, 427\}$ ($35$) \\
+$\RP^2_6$ & $6$  & $19$ & $8$  & $16$ & $19$ & $\{35, 112, 167, 442, 444, 486\}$ ($38$) \\
+$\RP^2_6$ & $9$  & $25$ & $12$ & $16$ & ---  & $\{41, 119, 210, 292, 323, 386, 480, 493, 546\}$ ($50$) \\
+$\RP^2_6$ & $11$ & $24$ & $13$ & $32$ & ---  & $\{47, 205, 219, 267, 369, 380, 403, 436, 460, 540, 562\}$ ($59$) \\
+\addlinespace[2pt]
+$T^2_7$   & $5$  & $19$ & $6$  & $16$ & $15^*$ & $\{87, 190, 267, 278, 459\}$ ($38$) \\
+$T^2_7$   & $6$  & $21$ & $6$  & $16$ & $17$ & $\{124, 169, 259, 393, 451, 486\}$ ($38$) \\
+$T^2_7$   & $6$  & $20$ & $8$  & $16$ & $15^*$ & $\{10, 100, 191, 300, 361, 370\}$ ($40$) \\
+$T^2_7$   & $6$  & $20$ & $8$  & $16$ & $15^*$ & $\{92, 182, 190, 307, 400, 450\}$ ($38$) \\
+$T^2_7$   & $6$  & $21$ & $7$  & $16$ & $15^*$ & $\{10, 100, 218, 272, 361, 368\}$ ($41$) \\
+$T^2_7$   & $8$  & $29$ & $6$  & $16$ & $14^*$ & $\{40, 85, 175, 243, 265, 333, 357, 372\}$ ($47$) \\
+$T^2_7$   & $10$ & $28$ & $13$ & $16$ & ---  & $\{8, 38, 93, 98, 188, 225, 265, 283, 357, 402\}$ ($51$) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^*$On rows marked with an asterisk, $\mathrm{dist}_C \in \{14, 15\}$ gives the solver-free lower bound on the lexicographically collapsed $6$--$8$-vertex core $C \subseteq D$ (already $> 12$), while CP-SAT proves $\mathrm{dist}_D > 16$ on the uncollapsed $19$--$29$-vertex subcomplex $D$ because lifting through retractions adds extra steps.}
+\end{table}
+
+Table~\ref{tab:unsound} lists all eleven counterexamples encountered during exact-guided CEGAR runs on $\RP^2_6$ and $T^2_7$, including an $11$-facet domain on $\RP^2_6$ that has no chain of $\le 32$ links yet admits a verified $59$-link chain. Accordingly, a CEGAR lower-bound loop is sound only when candidate cores are certified rigid by an unbounded decider such as Proposition~\ref{prop:collapse} + BFS.
+
+\section{Certified Lower Bound \texorpdfstring{$\SCs(T^2_7) \ge 4$}{SC\_strict(T\^2\_7) >= 4} on the Cs\'asz\'ar Torus}
+\label{sec:torus}
+
+To keep our lower bound on $T^2_7$ completely self-contained, we first record short proofs of the cocycle coboundary condition and the rigid-graph obstruction introduced in \cite{perez2026}.
+
+\begin{lemma}[Cocycle coboundary condition; cf.\ \cite{perez2026}]
+\label{lem:winding}
+Let $A$ be an abelian group and $u \in Z^1(K; A)$ a simplicial $1$-cocycle on $K$ (extended antisymmetrically to ordered pairs by $u(v, v) = 0$ and $u(b, a) = -u(a, b)$ for $\{a, b\} \in E(K)$). If $D \subseteq K \times K$ is a contiguity domain, there exists a $0$-cochain $q : V(D) \to A$ such that for every edge $\{x, y\} \in E(D)$,
+\[
+  q(y) - q(x) = u\bigl(\pi_1(x), \pi_1(y)\bigr) - u\bigl(\pi_2(x), \pi_2(y)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $\varphi \sim_1 \psi$ in $\Simp(D, K)$ and set $h(x) = u(\psi(x), \varphi(x)) = -u(\varphi(x), \psi(x))$ (which is well-defined since $\{\varphi(x), \psi(x)\} \in K$). For every edge $\{x, y\} \in E(D)$, the union $\{\varphi(x), \varphi(y)\} \cup \{\psi(x), \psi(y)\}$ is a simplex of $K$, so both $(\varphi(x), \varphi(y), \psi(y))$ and $(\varphi(x), \psi(x), \psi(y))$ span (possibly degenerate) $2$-simplices of $K$. Since $\delta u = 0$ on every $2$-simplex of $K$,
+\[
+  u\bigl(\varphi(x), \varphi(y)\bigr) - h(y) = u\bigl(\varphi(x), \psi(y)\bigr) = -h(x) + u\bigl(\psi(x), \psi(y)\bigr),
+\]
+whence $u(\varphi(x), \varphi(y)) - u(\psi(x), \psi(y)) = h(y) - h(x)$. Summing along a contiguity chain $\pi_1|_D = \varphi_0 \sim_1 \cdots \sim_1 \varphi_L = \pi_2|_D$ yields the claim with $q = \sum_{r=0}^{L-1} h_r$.
+\end{proof}
+
+\begin{lemma}[Rigidity of non-identity order-preserving self-map graphs; cf.\ \cite{perez2026}]
+\label{lem:graphs}
+Suppose $K$ has no dominated vertices, and let $w : V(K) \to V(K)$ be a non-decreasing simplicial map ($a \le b \implies w(a) \le w(b)$) with $w \neq \id_{V(K)}$. Define the subcomplexes
+\[
+  \Gamma_w = \overline{\bigl\{\{(v, w(v)) : v \in \sigma\} : \sigma \in \mathcal{M}(K)\bigr\}}, \qquad
+  \Gamma_w^T = \overline{\bigl\{\{(w(v), v) : v \in \sigma\} : \sigma \in \mathcal{M}(K)\bigr\}}
+\]
+of $K \times K$. Then both $\Gamma_w$ and $\Gamma_w^T$ are rigid.
+\end{lemma}
+
+\begin{proof}
+For each maximal simplex $\sigma = (v_0 < \cdots < v_m) \in \mathcal{M}(K)$, monotonicity of $w$ gives $w(v_0) \le \cdots \le w(v_m)$ with $w(\sigma) \in K$, so $\{(v_0, w(v_0)), \dots, (v_m, w(v_m))\}$ consists of $m + 1$ distinct vertices forming an $m$-simplex of $K \times K$ (and similarly for $\Gamma_w^T$, since $v_0 < \cdots < v_m$ breaks ties when $w(v_i) = w(v_j)$). The map $\alpha : K \to \Gamma_w$, $\alpha(v) = (v, w(v))$, is a simplicial isomorphism satisfying $\pi_1|_{\Gamma_w} \circ \alpha = \id_K$ and $\pi_2|_{\Gamma_w} \circ \alpha = w$. Suppose $\psi \in \Simp(K, K)$ is adjacent to $\id_K$ in $G(K, K)$, differing at $v \in V(K)$ with $\psi(v) = b \neq v$. Then for every maximal simplex $\sigma \in \mathcal{M}(K)$ containing $v$, we have $\sigma \cup \{b\} = \id_K(\sigma) \cup \{\psi(v)\} \in K$, forcing $b \in \sigma$ by maximality of $\sigma$. Hence $b$ dominates $v$ in $K$, contradicting the hypothesis. By Proposition~\ref{prop:svm}, the contiguity class of $\id_K$ in $\Simp(K, K)$ is the singleton $\{\id_K\} \not\ni w$, so $\pi_1|_{\Gamma_w} \not\sim \pi_2|_{\Gamma_w}$. Symmetry under $(a, b) \mapsto (b, a)$ gives rigidity of $\Gamma_w^T$.
+\end{proof}
+
+On $T^2_7$ ($7$ vertices, $21$ edges, $14$ facets, no dominated vertices), there are $343$ non-decreasing non-identity simplicial self-maps $w$, giving $686$ rigid $2$-complexes $\Gamma_w, \Gamma_w^T$. At $k = 4$, however, Lemma~\ref{lem:winding} (over $\Z_2$) and Lemma~\ref{lem:graphs} are jointly satisfiable on $T^2_7 \times T^2_7$. Exact-guided CEGAR closes $k = 4$ using just two learned rigid subcomplexes.
+
+\begin{lemma}[Two homotopic-yet-rigid cores in $T^2_7 \times T^2_7$]
+\label{lem:toruscores}
+In $T^2_7 \times T^2_7$, the two facet sets
+\begin{align*}
+  Z_1 &= \{41, 158, 227, 247, 362\} \quad (5\text{ facets},\; 16\text{ vertices}), \\
+  Z_2 &= \{40, 85, 175, 362\} \quad (4\text{ facets},\; 15\text{ vertices})
+\end{align*}
+generate rigid subcomplexes $\overline{Z_1}$ and $\overline{Z_2}$. Nevertheless, both $\overline{Z_1}$ and $\overline{Z_2}$ satisfy the integral cocycle coboundary condition of Lemma~\ref{lem:winding} for a basis of $H^1(T^2_7; \Z) \cong \Z^2$, so the geometric realizations $|\pi_1|_{\overline{Z_i}}|, |\pi_2|_{\overline{Z_i}}| : |\overline{Z_i}| \to |T^2_7|$ are continuously homotopic for $i \in \{1, 2\}$.
+\end{lemma}
+
+\begin{proof}
+Strong collapse reduces $\overline{Z_1}$ and $\overline{Z_2}$ to $5$-vertex cores on which exhaustive traversal of $G(\cdot, T^2_7)$ visits $7$ and $5$ maps, respectively, in the component of $\pi_1$ (and symmetrically $7$ and $5$ maps in the component of $\pi_2$) without meeting. As an independent check without strong collapse, exhaustive traversal of $G(\overline{Z_1}, T^2_7)$ and $G(\overline{Z_2}, T^2_7)$ visits $874{,}552$ and $1{,}047{,}420$ maps in the component of $\pi_1$ without reaching $\pi_2$; Proposition~\ref{prop:svm} therefore yields $\pi_1|_{\overline{Z_i}} \not\sim \pi_2|_{\overline{Z_i}}$.
+
+For the homotopy statement, $H^1(T^2_7; \Z) \cong \Z^2$ is free abelian of rank $2$, and direct spanning-tree integration on $\overline{Z_1}^{(1)}$ and $\overline{Z_2}^{(1)}$ produces single-valued integer potentials $q : V(\overline{Z_i}) \to \Z$ for both basis cocycles, showing $[\pi_1^* u] = [\pi_2^* u] \in H^1(\overline{Z_i}; \Z)$ for all $u \in H^1(T^2_7; \Z)$. Since $|T^2_7| \cong T^2 = K(\Z^2, 1)$, continuous homotopy classes $[X, T^2]$ from any CW complex $X$ are in natural bijection with $\mathrm{Hom}(H_1(X; \Z), \Z^2) \cong H^1(X; \Z)^2$ \cite[Chapter~8]{spanier1966}, whence $|\pi_1|_{\overline{Z_i}}| \simeq |\pi_2|_{\overline{Z_i}}|$.
+\end{proof}
+
+\begin{theorem}[Certified lower bound for the Cs\'asz\'ar torus]
+\label{thm:torus}
+The seven-vertex Cs\'asz\'ar torus satisfies $4 \le \SCs(T^2_7) \le 10$; in particular, $T^2_7 \times T^2_7$ admits no cover by four contiguity domains.
+\end{theorem}
+
+\begin{proof}
+The upper bound $\SCs(T^2_7) \le 10$ ($11$ domains) is established in \cite{perez2026}. Suppose toward a contradiction that $T^2_7 \times T^2_7 = D_0 \cup D_1 \cup D_2 \cup D_3$ is covered by four contiguity domains. Relabeling the four domains if necessary, assume facet $0$ belongs to $D_0$. Consider the propositional formula $\Phi(T^2_7, 4)$ on $17{,}836$ Boolean variables and $109{,}769$ clauses:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $4{,}704$ facet variables $x_{f,j}$ ($0 \le f < 1{,}176$, $0 \le j < 4$) with $1{,}176$ cover clauses $\bigvee_{j=0}^3 x_{f,j}$ and the symmetry-breaking unit clause $(x_{0,0})$;
+  \item $12{,}740$ simplex-presence variables $p_{e,j}$ for the $735$ edges and $2{,}450$ triangles $e$ of $T^2_7 \times T^2_7$ and $0 \le j < 4$, with $94{,}080$ binary clauses $(\neg x_{f,j} \lor p_{e,j})$ for all $e \subseteq f$;
+  \item $392$ potential variables $q_{u,x,j}$ for a $2$-element $\Z_2$-cocycle basis $u \in \{u_1, u_2\}$ of $H^1(T^2_7; \Z_2) \cong \Z_2^2$, $x \in V(T^2_7 \times T^2_7)$ ($49$ vertices), and $0 \le j < 4$, with $11{,}760$ ternary clauses enforcing $p_{\{a,b\},j} \Rightarrow \bigl(q_{u,a,j} \oplus q_{u,b,j} = u(\pi_1(a),\pi_1(b)) \oplus u(\pi_2(a),\pi_2(b))\bigr)$ for every edge $\{a, b\}$;
+  \item $2{,}744$ clauses $\bigvee_{t \in \mathcal{M}(\Gamma)} \neg p_{t,j}$ forbidding each class $j$ from containing all $14$ triangles of any of the $686$ rigid subcomplexes $\Gamma \in \{\Gamma_w, \Gamma_w^T\}$;
+  \item $8$ clauses $\bigvee_{f \in Z_i} \neg x_{f,j}$ ($i \in \{1,2\}$, $0 \le j < 4$) forbidding $Z_1$ and $Z_2$.
+\end{enumerate}
+Interpreting $x_{f,j} = 1 \iff f \in D_j$ and $p_{e,j} = 1 \iff e \in D_j$, clauses (a) and (b) hold because each $D_j$ is a subcomplex covering $T^2_7 \times T^2_7$ with $0 \in D_0$; clauses (c) hold for the $\Z_2$ potentials $q_{u,\cdot,j}$ supplied by Lemma~\ref{lem:winding} (setting $q_{u,x,j} = 0$ for $x \notin V(D_j)$); and clauses (d) and (e) hold by Lemma~\ref{lem:hereditary} combined with Lemmas~\ref{lem:graphs} and~\ref{lem:toruscores}. Thus $\Phi(T^2_7, 4)$ would be satisfiable. However, $\Phi(T^2_7, 4)$ is unsatisfiable: a DRAT refutation generated by CaDiCaL \cite{biere2024} ($22{,}726$ core clauses, $512{,}968$ core lemmas, $0$ RAT steps) is verified by \texttt{drat-trim} \cite{wetzler2014}, and the emitted LRAT certificate is independently verified by \texttt{lrat-check} \cite{cruzfilipe2017}. Hence no $4$-domain cover exists, and $\SCs(T^2_7) \ge 4$.
+\end{proof}
+
+\begin{remark}
+Without the eight clauses from $Z_1$ and $Z_2$, the remaining $109{,}761$ clauses of $\Phi(T^2_7, 4)$ are satisfiable, confirming that $\Z_2$-cocycle winding and all $686$ order-preserving self-map graphs do not suffice to rule out $k = 4$.
+\end{remark}
+
+\section{One-Skeleton Rigidity and the Open Case \texorpdfstring{$k = 5$ on $\RP^2_6$}{k = 5 on RP\^2\_6}}
+\label{sec:rp2}
+
+For the six-vertex hemi-icosahedron $\RP^2_6$, the $k = 4$ relaxation is already unsatisfiable from $\Z_2$-winding and the $362$ rigid graphs $\Gamma_w, \Gamma_w^T$, while an explicit $6$-domain cover in \cite{perez2026} gives $4 \le \SCs(\RP^2_6) \le 5$. Closing this bracket reduces to deciding $k = 5$.
+
+In $105$ outer CEGAR iterations at $k = 5$, learning deletion-minimal rigid $4$-simplex sets accumulated $431$ distinct cuts without rendering the outer relaxation unsatisfiable. Two structural mechanisms account for this plateau. First, although $\mathrm{Aut}(\RP^2_6) \cong A_5$ has order $60$, the staircase triangulation of $\RP^2_6 \times \RP^2_6$ depends on the total vertex order $0 < \cdots < 5$; direct enumeration of all $2 |\mathrm{Aut}(\RP^2_6)|^2 = 7{,}200$ factor-permuting maps $\alpha \times \beta$ and $\tau \circ (\alpha \times \beta)$ ($\alpha, \beta \in \mathrm{Aut}(\RP^2_6)$) confirms that only the two-element subgroup $\{\id, \tau\}$ generated by $\tau(a, b) = (b, a)$ preserves $\RP^2_6 \times \RP^2_6$. Second, by Proposition~\ref{prop:flag2}, rigidity of $\overline{Z}$ depends only on its two-skeleton $\overline{Z}^{(2)}$: forbidding a specific set of $4$-simplices permits the outer solver to substitute an adjacent staircase $4$-simplex inside the same $3 \times 3$ prism $\sigma \times \tau$ while preserving the rigid $1$- or $2$-skeleton underneath.
+
+In fact, combinatorial rigidity beyond homotopy already appears on the \emph{one-skeleton} of $\RP^2_6 \times \RP^2_6$, and admits a short hand-checkable proof.
+
+\begin{proposition}[Homotopic-yet-rigid minimal graph in $(\RP^2_6 \times \RP^2_6)^{(1)}$]
+\label{prop:rp2graph}
+Let $G_9 \subseteq (\RP^2_6 \times \RP^2_6)^{(1)}$ be the $9$-vertex, $14$-edge subcomplex with vertex set
+\[
+  V(G_9) = \{(0,1),\, (1,2),\, (2,3),\, (2,4),\, (3,3),\, (4,3),\, (4,4),\, (5,4),\, (5,5)\}
+\]
+and edge set
+\begin{align*}
+  E(G_9) = \bigl\{&
+    \{(0,1),(2,4)\},\, \{(0,1),(4,3)\},\, \{(0,1),(5,5)\},\, \{(1,2),(2,3)\}, \\
+    &\{(1,2),(4,3)\},\, \{(1,2),(5,4)\},\, \{(2,3),(3,3)\},\, \{(2,3),(5,4)\}, \\
+    &\{(2,4),(4,4)\},\, \{(2,4),(5,5)\},\, \{(3,3),(4,4)\},\, \{(3,3),(5,5)\}, \\
+    &\{(4,3),(5,4)\},\, \{(4,4),(5,5)\}
+  \bigr\}.
+\end{align*}
+Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item the contiguity class of $\pi_1|_{G_9}$ in $\Simp(G_9, \RP^2_6)$ is the singleton $\{\pi_1|_{G_9}\}$ (while $|[\pi_2|_{G_9}]| = 28{,}200$), so $G_9$ is rigid;
+  \item every $13$-edge proper subgraph of $G_9$ is a contiguity domain (inclusion-minimality); and
+  \item $|\pi_1|_{G_9}| \simeq |\pi_2|_{G_9}| : |G_9| \to |\RP^2_6|$ are continuously homotopic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each of the $14$ pairs $(a, b) - (a', b')$ satisfies $a \le a'$, $b \le b'$, $\{a, a'\} \in \RP^2_6$, and $\{b, b'\} \in \RP^2_6$, so $G_9 \subseteq (\RP^2_6 \times \RP^2_6)^{(1)}$. In $\RP^2_6$, the link $\lk(u)$ of every vertex $u \in \{0,\dots,5\}$ is a $5$-cycle on $\{0,\dots,5\} \setminus \{u\}$; for instance $\lk(0)$ is the cycle $1 - 2 - 3 - 4 - 5 - 1$. Under $\pi_1|_{G_9}$, a vertex $x \in V(G_9)$ with $\pi_1(x) = u$ can move in $G(G_9, \RP^2_6)$ to $b \in V(\RP^2_6)$ only if $\{u, \pi_1(y), b\} \in \RP^2_6$ for every neighbor $y$ of $x$ in $G_9$. Whenever $x$ has three neighbors whose $\pi_1$-values $v_1, v_2, v_3 \in \lk(u)$ are not three consecutive vertices of the $5$-cycle $\lk(u)$, the closed neighborhoods $N_{\lk(u)}[v_i]$ in $\lk(u)$ have empty common intersection, leaving $b = u$ as the sole admissible value:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$x \in V(G_9)$ & $\pi_1(N(x))$ & $\bigcap_{y \in N(x)} \{b \in V(\RP^2_6) : \{u, \pi_1(y), b\} \in \RP^2_6\}$ \\
+\midrule
+$(0,1)$ & $\{2,4,5\}$   & $\{0,1,2,3\} \cap \{0,3,4,5\} \cap \{0,1,4,5\} = \{0\}$ \\
+$(1,2)$ & $\{2,4,5\}$   & $\{0,1,2,4\} \cap \{1,2,3,4\} \cap \{0,1,3,5\} = \{1\}$ \\
+$(2,3)$ & $\{1,3,5\}$   & $\{0,1,2,4\} \cap \{0,2,3,5\} \cap \{2,3,4,5\} = \{2\}$ \\
+$(2,4)$ & $\{0,4,5\}$   & $\{0,1,2,3\} \cap \{1,2,4,5\} \cap \{2,3,4,5\} = \{2\}$ \\
+$(3,3)$ & $\{2,4,5\}$   & $\{0,2,3,5\} \cap \{0,1,3,4\} \cap \{1,2,3,5\} = \{3\}$ \\
+$(4,3)$ & $\{0,1,5\}$   & $\{0,3,4,5\} \cap \{1,2,3,4\} \cap \{0,2,4,5\} = \{4\}$ \\
+$(4,4)$ & $\{2,3,5\}$   & $\{1,2,4,5\} \cap \{0,1,3,4\} \cap \{0,2,4,5\} = \{4\}$ \\
+$(5,4)$ & $\{1,2,4\}$   & $\{0,1,3,5\} \cap \{2,3,4,5\} \cap \{0,2,4,5\} = \{5\}$ \\
+$(5,5)$ & $\{0,2,3,4\}$ & $\{0,1,4,5\} \cap \{2,3,4,5\} \cap \{1,2,3,5\} \cap \{0,2,4,5\} = \{5\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\pi_1|_{G_9}$ has degree $0$ in $G(G_9, \RP^2_6)$, so Proposition~\ref{prop:svm} gives $[\pi_1|_{G_9}] = \{\pi_1|_{G_9}\} \not\ni \pi_2|_{G_9}$ (whereas $\pi_2|_{G_9}$ admits valid moves, e.g.\ at $(0,1)$ where $\pi_2(N(0,1)) = \{3,4,5\}$ are consecutive on $\lk(1)$, spanning a component of $28{,}200$ maps). Exhaustive BFS over each of the $14$ single-edge deletions confirms (ii).
+
+For (iii), $H^1(\RP^2_6; \Z_2) \cong \Z_2$ is generated by the cocycle $u$ taking value $1$ on the five edges $(0,2)$, $(0,3)$, $(1,2)$, $(1,4)$, and $(3,4)$, and the $0$-cochain $q : V(G_9) \to \Z_2$ equal to $1$ on $\{(1,2), (5,4)\}$ and $0$ on the remaining seven vertices satisfies $q(y) \oplus q(x) = u(\pi_1(x), \pi_1(y)) \oplus u(\pi_2(x), \pi_2(y))$ on all $14$ edges of $G_9$. Because $|G_9|$ is a connected $1$-dimensional CW complex (homotopy equivalent to $\bigvee_{i=1}^6 S^1$) and $\pi_1(\RP^2) \cong \Z_2$ is abelian, two maps $|G_9| \to \RP^2$ are homotopic if and only if they induce the same homomorphism $\pi_1(|G_9|) \to \Z_2$, i.e., agree in $H^1(G_9; \Z_2)$; hence $|\pi_1|_{G_9}| \simeq |\pi_2|_{G_9}|$.
+\end{proof}
+
+Testing the $431$ learned rigid $4$-simplex sets on $\RP^2_6$ via $\Flag$ shows that every one of the $431$ sets is rigid on its two-skeleton (as guaranteed by Proposition~\ref{prop:flag2}), and that at least $129$ of the $431$ ($71$ within a $30{,}000$-state BFS cap, $129$ within $200{,}000$, and $151$ within $300{,}000$, with $0$ returning a domain) are already rigid on their one-skeleton alone. Minimizing the $71$ fast $1$-skeleton cores to $128$ swap-closed inclusion-minimal $1$-skeleton cuts and taking swap-closed $2$-skeleton triangle cuts on the remaining $360$ sets ($720$ triangle cuts, $848$ skeleton-level clauses per class in total) eliminates intra-prism $4$-simplex swaps, yet the outer $k = 5$ relaxation remains satisfiable, leaving $4 \le \SCs(\RP^2_6) \le 5$ open.
+
+\section{Computational Verification, Trusted Base, and Limitations}
+\label{sec:tcb}
+
+All theorem certificates and invariants in this note are verified by a fast deterministic gate (\nolinkurl{./scripts/gate.sh}, invoking \nolinkurl{test_certificates.py}), which compiles the bidirectional BFS decider \nolinkurl{ccbfs.c} with the system C compiler and executes six verification suites using only the Python~3 standard library:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item complex, product, $\Z_2$-cocycle, non-decreasing self-map, minimal non-face ($\le 3$), zero-dominated-vertex, and product-automorphism invariants on $M_5$, $\RP^2_6$, $T^2_7$, and $K^2_8$ (confirming $|\mathrm{Aut}(\RP^2_6)| = 60$ and product-preserving subgroup $\{\id, \tau\}$);
+  \item independent verification of the $3$-domain M\"obius cover (\nolinkurl{verify_cover.py}) together with closed-failure tests on five adversarial certificate mutations (mismatched surface name or $k$ against the filename, uncovered facet, altered endpoint, and non-contiguous step);
+  \item rigidity of the two $T^2_7$ certificate cores $Z_1, Z_2$ checked three ways---collapsed C BFS, uncollapsed C BFS ($874{,}552$ and $1{,}047{,}420$ states), and pure-Python traversal (\nolinkurl{naive_bfs_check.py}) from both $\pi_1$ and $\pi_2$---plus exact rational verification (\nolinkurl{zwind.py}) of the integral $H^1(T^2_7; \Z)$ coboundary condition;
+  \item byte-for-byte regeneration of \nolinkurl{results/drat/torus_k4.cnf} via \nolinkurl{cnf_cert.py} ($17{,}836$ variables, $109{,}769$ clauses, SHA-256 \nolinkurl{0b0a08b2...}, verified against \nolinkurl{SHA256SUMS}) and validation of the committed \nolinkurl{drat-trim} and \nolinkurl{lrat-check} verification logs (full proof regeneration and checking run offline as documented in the repository);
+  \item definition-level verification of all $11$ contiguity chains in Table~\ref{tab:unsound} alongside solver-free multi-vertex BFS confirming all eight collapsed-core distances $\mathrm{dist}_C \in \{14, 15, 17, 19\}$ and $|\Simp(C, K)|$ cardinalities in Theorem~\ref{thm:unsound};
+  \item randomized equivalence tests of \nolinkurl{skel.flag2_maximal} against brute-force $\Flag$ (including isolated vertices), zero-false-positive checks on valid cover domains, verification of $2$-skeleton rigidity across all $431$ learned $\RP^2_6$ cores, and verification of Proposition~\ref{prop:rp2graph} on $G_9$ ($|[\pi_1|_{G_9}]| = 1$, $|[\pi_2|_{G_9}]| = 28{,}200$, $\Z_2$ potential, and $14$-edge minimality).
+\end{enumerate}
+The $200{,}000$/$300{,}000$-cap $1$-skeleton counts and the $848$-cut $k = 5$ outer CP-SAT check in Section~\ref{sec:rp2} are reproduced by the standalone script \nolinkurl{rp2_skeleton_analysis.py}.
+
+\paragraph{Trusted computing base.}
+Theorem~\ref{thm:unsound} and Proposition~\ref{prop:rp2graph} rely only on the short standalone Python/C checkers in \nolinkurl{test_certificates.py} (and Proposition~\ref{prop:rp2graph}(i), (iii) is checked directly in the proof above); OR-Tools CP-SAT~9.15.6755 \cite{perron2023} was used solely during discovery. Theorem~\ref{thm:torus} trusts: (i) the mathematical reductions in Lemmas~\ref{lem:hereditary} and \ref{lem:winding}--\ref{lem:toruscores}; (ii) the $78$-line CNF encoder \nolinkurl{cnf_cert.py} and the independent rigidity checkers on $Z_1, Z_2$; and (iii) the unverified C proof checkers \nolinkurl{drat-trim} \cite{wetzler2014} and \nolinkurl{lrat-check} \cite{cruzfilipe2017} applied to the proof emitted by CaDiCaL~1.5.3 \cite{biere2024} via PySAT~1.9.dev25 \cite{ignatiev2018}. No part of the computation has been checked in a formal theorem prover such as Lean or CakeML's \nolinkurl{cake_lpr}.
+
+\paragraph{Limitations.}
+All computations treat subdivision level zero ($\SCs(K)$). Exact values for $\RP^2_6$ ($4 \le \SCs \le 5$), $T^2_7$ ($4 \le \SCs \le 10$), and $K^2_8$ ($4 \le \SCs \le 9$) remain open at $k \ge 5$, where local combinatorial obstructions proliferate across staircase prisms without global topological witnesses.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding.}
+This research received no external funding.
+
+\paragraph{Competing Interests.}
+The author declares no competing financial or non-financial interests.
+
+\paragraph{Use of Artificial Intelligence Tools.}
+Large language models (Anthropic Claude and Google Gemini) assisted with exploratory search, implementation of companion verification scripts, proof drafting, and manuscript editing. All mathematical proofs, solver encodings, certificate checks, and verification scripts were reviewed, executed, and validated by the author, who assumes full responsibility for all content.
+
+\paragraph{Data and Code Availability.}
+All source scripts (\nolinkurl{sc.py}, \nolinkurl{ccbfs.c}, \nolinkurl{exact.py}, \nolinkurl{skel.py}, \nolinkurl{cegar.py}, \nolinkurl{certify_outer.py}, \nolinkurl{cnf_cert.py}, \nolinkurl{verify_cover.py}, \nolinkurl{naive_bfs_check.py}, \nolinkurl{zwind.py}, \nolinkurl{rp2_skeleton_analysis.py}, and \nolinkurl{test_certificates.py}), explicit cover and rigidity certificates, the DIMACS formula \nolinkurl{results/drat/torus_k4.cnf}, SHA-256 checksums (\nolinkurl{results/drat/SHA256SUMS}), proof-checker logs, and the full \nolinkurl{torus_k4.drat} and \nolinkurl{torus_k4.lrat} proof files are permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24735368} (concept DOI \nolinkurl{10.5281/zenodo.24735367}). Source code, certificates, and verification scripts are also mirrored in the companion GitHub repository (\url{https://github.com/Brsanch/simplicial-complexity-exact}, release \texttt{v1.0.0}), with the raw \texttt{.drat} and \texttt{.lrat} files archived on Zenodo due to size.
+
+\begin{thebibliography}{99}
+
+\bibitem{barmak2012}
+J.~A. Barmak and E.~G. Minian,
+``Strong homotopy types, nerves and collapses,''
+\emph{Discrete \& Computational Geometry}, vol.~47, no.~2, pp.~301--328, 2012.
+\url{https://doi.org/10.1007/s00454-011-9357-5}
+
+\bibitem{biere2024}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt,
+``CaDiCaL 2.0,''
+in \emph{Computer Aided Verification (CAV 2024)}, Lecture Notes in Computer Science, vol.~14681, pp.~133--152, Springer, 2024.
+\url{https://doi.org/10.1007/978-3-031-65627-9_7}
+
+\bibitem{cervone1994}
+D.~P. Cervone,
+``Vertex-minimal simplicial immersions of the Klein bottle in three-space,''
+\emph{Geometriae Dedicata}, vol.~50, no.~2, pp.~117--141, 1994.
+\url{https://doi.org/10.1007/BF01265307}
+
+\bibitem{cruzfilipe2017}
+L.~Cruz-Filipe, M.~J.~H. Heule, W.~A. Hunt~Jr., M.~Kaufmann, and P.~Schneider-Kamp,
+``Efficient certified RAT verification,''
+in \emph{Automated Deduction -- CADE 26}, Lecture Notes in Computer Science, vol.~10395, pp.~220--236, Springer, 2017.
+\url{https://doi.org/10.1007/978-3-319-63046-5_14}
+
+\bibitem{csaszar1949}
+\'A.~Cs\'asz\'ar,
+``A polyhedron without diagonals,''
+\emph{Acta Universitatis Szegediensis, Sectio Scientiarum Mathematicarum}, vol.~13, pp.~140--142, 1949.
+
+\bibitem{farber2003}
+M.~Farber,
+``Topological complexity of motion planning,''
+\emph{Discrete \& Computational Geometry}, vol.~29, no.~2, pp.~211--221, 2003.
+\url{https://doi.org/10.1007/s00454-002-0760-9}
+
+\bibitem{gonzalez2018}
+J.~Gonz\'alez,
+``Simplicial complexity: piecewise linear motion planning in robotics,''
+\emph{New York Journal of Mathematics}, vol.~24, pp.~279--292, 2018.
+\url{https://nyjm.albany.edu/j/2018/24-15.html}
+
+\bibitem{ignatiev2018}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva,
+``PySAT: A Python toolkit for prototyping with SAT oracles,''
+in \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, Lecture Notes in Computer Science, vol.~10929, pp.~428--437, Springer, 2018.
+\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+
+\bibitem{perez2026}
+M.~Perez and J.~Flores,
+``Explicit covers and rigid obstructions for simplicial complexity: from spheres to surfaces,''
+arXiv preprint arXiv:2611.33804 [math.AT], 2026.
+\url{https://doi.org/10.48550/arXiv.2611.33804}
+
+\bibitem{perron2023}
+L.~Perron, F.~Didier, and S.~Gay,
+``The CP-SAT-LP solver,''
+in \emph{29th International Conference on Principles and Practice of Constraint Programming (CP 2023)}, LIPIcs, vol.~280, pp.~3:1--3:2, Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2023.
+\url{https://doi.org/10.4230/LIPIcs.CP.2023.3}
+
+\bibitem{spanier1966}
+E.~H. Spanier,
+\emph{Algebraic Topology},
+McGraw-Hill, New York, 1966.
+
+\bibitem{wetzler2014}
+N.~Wetzler, M.~J.~H. Heule, and W.~A. Hunt~Jr.,
+``DRAT-trim: Efficient checking and trimming using expressive clausal proofs,''
+in \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, Lecture Notes in Computer Science, vol.~8561, pp.~422--429, Springer, 2014.
+\url{https://doi.org/10.1007/978-3-319-09284-3_31}
+
+\end{thebibliography}
+
+\end{document}
