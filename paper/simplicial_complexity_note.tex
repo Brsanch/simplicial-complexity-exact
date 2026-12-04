@@ -8,6 +8,7 @@
 \emergencystretch=1.5em
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{url}
@@ -161,14 +162,14 @@ While $D^{(2)}$ and $\Flag(D^{(2)})$ induce identical contiguity graphs into $K$
 \section{Unsoundness of Bounded-Length Obstruction Learning}
 \label{sec:unsound}
 
-In counterexample-guided abstraction refinement (CEGAR) for $\SCs(K)$, an outer solver proposes a partition of $\mathcal{M}(K \times K)$ into $k$ candidate classes, and an inner solver tests whether each class $F_j$ generates a contiguity domain. When a bounded-length inner encoding finds that $\overline{F_j}$ admits no contiguity chain of length $\le L$, a natural heuristic---used at $L \le 12$ in the lazy obstruction loop of \cite{perez2026}---extracts a minimal subset $Z \subseteq F_j$ having no chain of length $\le L$ and adds the blocking clause $\bigvee_{f \in Z} \neg x_{f,i}$ across all classes $i$. That clause is sound for $\SCs(K)$ only if ``no chain of length $\le L$'' implies true rigidity ($\mathrm{dist}_{\overline{Z}}(\pi_1, \pi_2) = \infty$). Theorem~\ref{thm:unsound} shows that this implication fails even on five- and six-facet subsets of $T^2_7 \times T^2_7$ and $\RP^2_6 \times \RP^2_6$.
+In counterexample-guided abstraction refinement (CEGAR) for $\SCs(K)$, an outer solver proposes a partition of $\mathcal{M}(K \times K)$ into $k$ candidate classes, and an inner solver tests whether each class $F_j$ generates a contiguity domain. When a bounded-length inner encoding finds that $\overline{F_j}$ admits no contiguity chain of length $\le L$, a natural heuristic---used at $L \le 12$ in the lazy obstruction loop of \cite{perez2026}---extracts a minimal subset $Z \subseteq F_j$ having no chain of length $\le L$ and adds the blocking clause $\bigvee_{f \in Z} \neg x_{f,i}$ across all classes $i$. That clause is sound for $\SCs(K)$ only if ``no chain of length $\le L$'' implies true rigidity ($\mathrm{dist}_{\overline{Z}}(\pi_1, \pi_2) = \infty$). Theorem~\ref{thm:unsound} shows that this implication fails even on five- and six-facet subsets of $T^2_7 \times T^2_7$ and $\RP^2_6 \times \RP^2_6$. As Perez and Flores \cite[Section~6]{perez2026} already remark, a solver infeasibility for chains of at most $L$ links says nothing about longer chains; Theorem~\ref{thm:unsound} exhibits explicit contiguity domains on which such bounded-length tests fail.
 
-Here and throughout, vertex labelings and facet lists follow \cite{perez2026}:
+Here and throughout, the vertex labelings and the sets of facets of $\RP^2_6$ and $T^2_7$ are those of \cite{perez2026}:
 \begin{align*}
   \RP^2_6 &: \{(0,1,2),(0,2,3),(0,3,4),(0,4,5),(0,1,5),(1,2,4),(2,3,5),(1,3,4),(2,4,5),(1,3,5)\}, \\
   T^2_7   &: \bigl\{\text{sorted}(i, i+1, i+3) \bmod 7,\; \text{sorted}(i, i+2, i+3) \bmod 7 : 0 \le i < 7\bigr\},
 \end{align*}
-ordered in the product $K \times K$ by outer facet pair $(\sigma_a, \sigma_b)$ and lexicographic $t$-step positions in $\binom{\{0,1,2,3\}}{2}$ (reproducing the $600$ and $1{,}176$ product facets of \cite{perez2026}).
+Product-facet indices below use this note's ordering: the $T^2_7$ facets by orbit family, as displayed, and the staircase facets of $K \times K$ by outer facet pair $(\sigma_a, \sigma_b)$ and lexicographic $t$-step positions in $\binom{\{0,1,2,3\}}{2}$. The product facets agree with \cite{perez2026} as sets, but that paper interleaves the torus orbit families and orders staircase paths by increasing bitmask, so indices differ ($392$ of $1{,}176$ torus and $200$ of $600$ $\RP^2_6$ positions) and should not be matched across the two papers.
 
 \begin{theorem}[Unsoundness of bounded-$L$ obstruction cuts]
 \label{thm:unsound}
@@ -184,7 +185,8 @@ Consequently, forbidding minimal facet subsets that have no contiguity chain of 
 Because strong collapse removes dominated vertices sequentially, each collapsed core $C \in \{C_5, C_6, C'_6\}$ is an induced subcomplex of the corresponding $D \in \{D_5, D_6, D'_6\}$. By Lemma~\ref{lem:hereditary}, $\mathrm{dist}_D(\pi_1|_D, \pi_2|_D) \ge \mathrm{dist}_C(\pi_1|_C, \pi_2|_C)$. Note that $\mathrm{dist}_C$ denotes graph distance in the full multi-vertex contiguity relation $\sim_1$ on $\Simp(C, K)$, where arbitrarily many vertices of $C$ may move simultaneously in a single link. Exhaustive breadth-first search over the finite sets $\Simp(C_5, T^2_7)$, $\Simp(C_6, T^2_7)$, and $\Simp(C'_6, \RP^2_6)$ establishes $\mathrm{dist}_{C_5} = 15$, $\mathrm{dist}_{C_6} = 17$, and $\mathrm{dist}_{C'_6} = 19$. Thus $D_5$, $D_6$, and $D'_6$ admit no contiguity chains of lengths $\le 14$, $\le 16$, and $\le 18$, respectively. Conversely, bidirectional single-vertex-move BFS on $C_5, C_6, C'_6$ followed by Proposition~\ref{prop:collapse} retraction lifting constructs explicit chains of $38$, $38$, and $35$ links on $D_5, D_6, D'_6$, each verified directly from the definition of simplicial contiguity on every maximal simplex.
 \end{proof}
 
-\begin{table}[t]
+\FloatBarrier
+\begin{table}[!ht]
 \centering
 \caption{Eleven verified contiguity domains arising as minimal bounded-$L$ unsatisfiable cores during CEGAR on $\RP^2_6$ and $T^2_7$. Each subset has no chain of length $\le L_{\mathrm{UNSAT}}$, yet admits a verified contiguity chain of $L_{\mathrm{found}}$ links.}
 \label{tab:unsound}
@@ -209,10 +211,10 @@ $T^2_7$   & $10$ & $28$ & $13$ & $16$ & ---  & $\{8, 38, 93, 98, 188, 225, 265, 
 \end{tabular}
 
 \smallskip
-{\footnotesize $^*$On rows marked with an asterisk, $\mathrm{dist}_C \in \{14, 15\}$ gives the solver-free lower bound on the lexicographically collapsed $6$--$8$-vertex core $C \subseteq D$ (already $> 12$), while CP-SAT proves $\mathrm{dist}_D > 16$ on the uncollapsed $19$--$29$-vertex subcomplex $D$ because lifting through retractions adds extra steps.}
+{\footnotesize $^*$On rows marked with an asterisk, $\mathrm{dist}_C \in \{14, 15\}$ gives the solver-free lower bound on the lexicographically collapsed $6$--$8$-vertex core $C \subseteq D$ (already $> 12$). On these rows, and on the $\RP^2_6$ $9$-facet and $T^2_7$ $10$-facet rows, $\mathrm{dist}_D > 16$ on the uncollapsed $19$--$29$-vertex subcomplex $D$ is certified by a DRAT/LRAT unsatisfiability proof for a bounded-chain CNF encoding ($L = 16$), checked by \texttt{drat-trim}, \texttt{lrat-check}, and the formally verified checker \texttt{cake\_lpr} (\nolinkurl{results/bounded_chain/}). The same encoding at $L = 32$ certifies $\mathrm{dist}_D > 32$ for the $11$-facet $\RP^2_6$ row. A chain of length $17$ is satisfiable on each starred torus row, so $\mathrm{dist}_D = 17$ there.}
 \end{table}
 
-Table~\ref{tab:unsound} lists all eleven counterexamples encountered during exact-guided CEGAR runs on $\RP^2_6$ and $T^2_7$, including an $11$-facet domain on $\RP^2_6$ that has no chain of $\le 32$ links yet admits a verified $59$-link chain. Accordingly, a CEGAR lower-bound loop is sound only when candidate cores are certified rigid by an unbounded decider such as Proposition~\ref{prop:collapse} + BFS.
+Table~\ref{tab:unsound} lists all eleven counterexamples encountered during exact-guided CEGAR runs on $\RP^2_6$ and $T^2_7$, including an $11$-facet domain on $\RP^2_6$ that has no chain of $\le 32$ links (certified by the DRAT/LRAT proof for $L = 32$ in \nolinkurl{results/bounded_chain/}) yet admits a verified $59$-link chain. Accordingly, a CEGAR lower-bound loop is sound only when candidate cores are certified rigid by an unbounded decider such as Proposition~\ref{prop:collapse} + BFS.
 
 \section{Certified Lower Bound \texorpdfstring{$\SCs(T^2_7) \ge 4$}{SC\_strict(T\^2\_7) >= 4} on the Cs\'asz\'ar Torus}
 \label{sec:torus}
@@ -258,7 +260,7 @@ In $T^2_7 \times T^2_7$, the two facet sets
   Z_1 &= \{41, 158, 227, 247, 362\} \quad (5\text{ facets},\; 16\text{ vertices}), \\
   Z_2 &= \{40, 85, 175, 362\} \quad (4\text{ facets},\; 15\text{ vertices})
 \end{align*}
-generate rigid subcomplexes $\overline{Z_1}$ and $\overline{Z_2}$. Nevertheless, both $\overline{Z_1}$ and $\overline{Z_2}$ satisfy the integral cocycle coboundary condition of Lemma~\ref{lem:winding} for a basis of $H^1(T^2_7; \Z) \cong \Z^2$, so the geometric realizations $|\pi_1|_{\overline{Z_i}}|, |\pi_2|_{\overline{Z_i}}| : |\overline{Z_i}| \to |T^2_7|$ are continuously homotopic for $i \in \{1, 2\}$.
+generate rigid subcomplexes $\overline{Z_1}$ and $\overline{Z_2}$. Nevertheless, both $\overline{Z_1}$ and $\overline{Z_2}$ satisfy the integral cocycle coboundary condition of Lemma~\ref{lem:winding} for a basis of $H^1(T^2_7; \Z) \cong \Z^2$, so the geometric realizations $|\pi_1|_{\overline{Z_i}}|$ and $|\pi_2|_{\overline{Z_i}}| \colon |\overline{Z_i}| \to |T^2_7|$ are continuously homotopic for $i \in \{1, 2\}$.
 \end{lemma}
 
 \begin{proof}
@@ -362,7 +364,7 @@ All theorem certificates and invariants in this note are verified by a fast dete
 The $200{,}000$/$300{,}000$-cap $1$-skeleton counts and the $848$-cut $k = 5$ outer CP-SAT check in Section~\ref{sec:rp2} are reproduced by the standalone script \nolinkurl{rp2_skeleton_analysis.py}.
 
 \paragraph{Trusted computing base.}
-Theorem~\ref{thm:unsound} and Proposition~\ref{prop:rp2graph} rely only on the short standalone Python/C checkers in \nolinkurl{test_certificates.py} (and Proposition~\ref{prop:rp2graph}(i), (iii) is checked directly in the proof above); OR-Tools CP-SAT~9.15.6755 \cite{perron2023} was used solely during discovery. Theorem~\ref{thm:torus} trusts: (i) the mathematical reductions in Lemmas~\ref{lem:hereditary} and \ref{lem:winding}--\ref{lem:toruscores}; (ii) the $78$-line CNF encoder \nolinkurl{cnf_cert.py} and the independent rigidity checkers on $Z_1, Z_2$; and (iii) the unverified C proof checkers \nolinkurl{drat-trim} \cite{wetzler2014} and \nolinkurl{lrat-check} \cite{cruzfilipe2017} applied to the proof emitted by CaDiCaL~1.5.3 \cite{biere2024} via PySAT~1.9.dev25 \cite{ignatiev2018}. No part of the computation has been checked in a formal theorem prover such as Lean or CakeML's \nolinkurl{cake_lpr}.
+Theorem~\ref{thm:unsound} and Proposition~\ref{prop:rp2graph} rely only on the short standalone Python/C checkers in \nolinkurl{test_certificates.py} (and Proposition~\ref{prop:rp2graph}(i), (iii) is checked directly in the proof above); OR-Tools CP-SAT~9.15.6755 \cite{perron2023} was used solely during discovery. Theorem~\ref{thm:torus} trusts: (i) the mathematical reductions in Lemmas~\ref{lem:hereditary} and \ref{lem:winding}--\ref{lem:toruscores}; (ii) the $78$-line CNF encoder \nolinkurl{cnf_cert.py} and the independent rigidity checkers on $Z_1, Z_2$; and (iii) the unverified C proof checkers \nolinkurl{drat-trim} \cite{wetzler2014} and \nolinkurl{lrat-check} \cite{cruzfilipe2017} applied to the proof emitted by CaDiCaL~1.5.3 (described in \cite{biere2024}) via PySAT~1.9.dev25 \cite{ignatiev2018}. No part of the computation has been checked in a formal theorem prover such as Lean or CakeML's \nolinkurl{cake_lpr}. The bounded-chain LRAT certificates of Section~\ref{sec:unsound} (\nolinkurl{results/bounded_chain/}) have additionally been accepted by \nolinkurl{cake_lpr}; they trust the bounded-chain encoder and the two-skeleton reduction of Proposition~\ref{prop:flag2}.
 
 \paragraph{Limitations.}
 All computations treat subdivision level zero ($\SCs(K)$). Exact values for $\RP^2_6$ ($4 \le \SCs \le 5$), $T^2_7$ ($4 \le \SCs \le 10$), and $K^2_8$ ($4 \le \SCs \le 9$) remain open at $k \ge 5$, where local combinatorial obstructions proliferate across staircase prisms without global topological witnesses.
@@ -422,7 +424,7 @@ M.~Farber,
 J.~Gonz\'alez,
 ``Simplicial complexity: piecewise linear motion planning in robotics,''
 \emph{New York Journal of Mathematics}, vol.~24, pp.~279--292, 2018.
-\url{https://nyjm.albany.edu/j/2018/24-15.html}
+\url{https://nyjm.albany.edu/j/2018/24-16.html}
 
 \bibitem{ignatiev2018}
 A.~Ignatiev, A.~Morgado, and J.~Marques-Silva,

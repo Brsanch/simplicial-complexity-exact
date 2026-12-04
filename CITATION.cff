@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0000-6080-5407"
     affiliation: "Independent Researcher"
 doi: "10.5281/zenodo.24735368"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-01"
 license: Apache-2.0
 repository-code: "https://github.com/Brsanch/simplicial-complexity-exact"
