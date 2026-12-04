@@ -8,8 +8,8 @@ Date: 2026-12-03 (MT). Reviewed package: public `origin/main` = 27ffa62 (v1.0.0 
 - results/drat/torus_k4.cnf             0b0a08b293796fba94c92bc29ae57d73f6f91a23cee5b2b09dc8dc2260bd2dec
 
 ## Reviewer setup
-Checklist: pre-submission-review skill (freeze, cold review of claims/proofs/encoding/literature, evidence, gate).
-Reviewer: the executor subagent, working from the frozen files and the public arXiv v1 of Perez-Flores (2611.33804v1, only version).
+Checklist: pre-submission review (freeze, cold review of claims/proofs/encoding/literature, evidence, gate).
+Reviewer: an AI-assisted internal review, working from the frozen files and the public arXiv v1 of Perez-Flores (2611.33804v1, only version).
 Independent recomputation: a separately written Python/SAT reimplementation (staircase product, strong collapse, single-vertex and multi-vertex contiguity BFS, bounded-length chain SAT with Cadical) was used to cross-check the repo's own checkers. Limitation: no separate-model reviewer session was run.
 
 ## Verdict
