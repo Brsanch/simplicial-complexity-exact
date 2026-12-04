@@ -21,12 +21,18 @@ CaDiCaL solve required):
      vertices), yields 0 false positives on valid domains, verifies 431/431
      2-skeleton rigidity on RP^2_6, and certifies the inclusion-minimal 9-vertex,
      14-edge homotopic-yet-rigid 1-skeleton subcomplex G_9 (|[pi_1]|=1, |[pi_2]|=28,200).
+  7. Bounded-chain certificates (v1.0.1): results/bounded_chain/ files match its
+     SHA256SUMS, every archived bounded-chain CNF regenerates byte-for-byte from
+     bounded_chain_cnf.py, the committed drat-trim / lrat-check / cake_lpr logs say
+     VERIFIED, and the archived L = 17 SAT models for the five starred torus rows
+     decode to contiguity chains checked from the definitions by check_chain_model.py.
 """
 from collections import deque
 import copy
 import hashlib
 from itertools import combinations, product
 import json
+import lzma
 from pathlib import Path
 import random
 import tempfile
@@ -467,6 +473,59 @@ class SimplicialComplexityCertificatesTest(unittest.TestCase):
             for s_v in actual_sets:
                 inter &= s_v
             self.assertEqual(inter, exp_inter)
+
+    def test_07_bounded_chain_certificates(self):
+        import subprocess
+        import sys
+        bc = ROOT / "results" / "bounded_chain"
+        archived, decompressed = {}, {}
+        for line in (bc / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("#"):
+                parts = line[1:].split()
+                if len(parts) == 2 and len(parts[0]) == 64:
+                    decompressed[parts[1]] = parts[0]
+                continue
+            digest, fname = line.split()
+            archived[fname] = digest
+        for fname, digest in archived.items():
+            self.assertEqual(hashlib.sha256((bc / fname).read_bytes()).hexdigest(), digest, fname)
+
+        sys.path.insert(0, str(bc))
+        import bounded_chain_cnf
+        instances = []
+        for line in (bc / "INSTANCES.tsv").read_text(encoding="utf-8").splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            tag, nm, L, fids = line.split("\t")[:4]
+            instances.append((tag, nm, int(L), [int(x) for x in fids.split(",")]))
+        self.assertEqual(len(instances), 8)
+        for tag, nm, L, fids in instances:
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "regen.cnf"
+                subprocess.run([sys.executable, str(bc / "bounded_chain_cnf.py"), nm, str(L), str(out),
+                                ",".join(map(str, fids))], check=True, capture_output=True)
+                regen = out.read_bytes()
+            stored = lzma.decompress((bc / f"{tag}.cnf.xz").read_bytes())
+            self.assertEqual(regen, stored, tag)
+            self.assertEqual(hashlib.sha256(stored).hexdigest(), decompressed[f"{tag}.cnf"], tag)
+            for ext in ("drat", "lrat"):
+                data = lzma.decompress((bc / f"{tag}.{ext}.xz").read_bytes())
+                self.assertEqual(hashlib.sha256(data).hexdigest(), decompressed[f"{tag}.{ext}"], tag)
+            self.assertRegex((bc / f"{tag}.drattrim.log").read_text(), r"(?m)^s VERIFIED\s*$")
+            self.assertRegex((bc / f"{tag}.lratcheck.log").read_text(), r"(?m)^c VERIFIED\s*$")
+            self.assertRegex((bc / f"{tag}.cakelpr.log").read_text(), r"(?m)^s VERIFIED UNSAT\s*$")
+
+        starred = ["87,190,267,278,459", "10,100,191,300,361,370", "92,182,190,307,400,450",
+                   "10,100,218,272,361,368", "40,85,175,243,265,333,357,372"]
+        for fids in starred:
+            model = bc / "sat_upper_bounds" / ("torus_L17_" + fids.replace(",", "-") + ".model")
+            r = subprocess.run([sys.executable, str(bc / "check_chain_model.py"), "torus", "17", fids, str(model)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: verified contiguity chain of length 17", r.stdout)
 
 
 if __name__ == "__main__":

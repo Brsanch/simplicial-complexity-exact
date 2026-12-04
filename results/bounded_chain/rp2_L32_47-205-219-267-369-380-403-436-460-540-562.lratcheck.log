@@ -1,0 +1,5 @@
+c parsed a formula with 93672 variables and 444510 clauses
+c VERIFIED
+c allocated 1024 3000442 936720
+c Added clauses = 617635.  Deleted clauses = 617002.  Max live clauses = 444510
+c verification time = 1.74 secs
